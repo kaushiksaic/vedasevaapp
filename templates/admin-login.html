@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin sign in | Vedamata Seva Trust</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F1DE; --leaf:#E8E2C3; --ink:#1B2A22; --ink-2:#4A5B50;
+  --forest:#1F4D3F; --forest-d:#0F2A21; --turmeric:#E0932B; --kumkum:#B73A22;
+  --line:rgba(27,42,34,.18);
+  --serif:'Newsreader',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif; --deva:'Tiro Devanagari Sanskrit',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;font-size:16px;line-height:1.55}
+.deva{font-family:var(--deva)}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.12;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--turmeric);outline-offset:3px}
+
+/* brand side */
+.side{background:var(--forest-d);color:#d7e0d3;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.side::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 8%,rgba(224,147,43,.28),transparent 45%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 9px)}
+.side::after{content:"ॐ";position:absolute;right:-30px;bottom:-110px;font-family:var(--deva);font-size:24rem;line-height:1;color:rgba(255,255,255,.05)}
+.side>*{position:relative}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:42px;height:42px;border-radius:50%;background:var(--turmeric);color:#1b1304;display:grid;place-items:center;font-family:var(--deva);font-size:1.4rem}
+.brand b{font-family:var(--serif);font-size:1.3rem;color:#fff;display:block;line-height:1}
+.brand small{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#9fb3a5}
+.leafcard{max-width:440px;background:repeating-linear-gradient(0deg,rgba(110,90,30,.07) 0 1px,transparent 1px 7px),linear-gradient(180deg,#EFE9CC,#E3DCB8);color:var(--ink);border-radius:16px;padding:28px 56px;position:relative;box-shadow:0 30px 50px -28px #000;transform:rotate(-2deg)}
+.leafcard::before,.leafcard::after{content:"";position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--forest-d);box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
+.leafcard::before{left:20px}.leafcard::after{right:20px}
+.leafcard .deva{font-size:1.5rem;color:var(--forest)}
+.leafcard p{font-size:.9rem;color:var(--ink-2);margin-top:4px}
+.side h2{font-size:clamp(2rem,3.4vw,3rem);color:#fff;max-width:14ch;margin:36px 0 12px}
+.side .sub{max-width:40ch;color:#b4c3b6}
+.side .foot{font-size:.82rem;color:#8ea296}
+
+/* form side */
+main{display:grid;place-items:center;padding:40px 5vw}
+.box{width:min(420px,100%)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--kumkum);margin-bottom:14px}
+.tag::before{content:"";width:24px;height:2px;background:currentColor}
+.box h1{font-family:var(--serif);font-size:2.3rem;line-height:1.1;margin-bottom:8px}
+.box .lead{color:var(--ink-2);margin-bottom:26px}
+.demo{display:none;margin-bottom:20px;padding:12px 14px;border-radius:12px;background:#fff6e0;border:1px solid rgba(224,147,43,.5);font-size:.86rem;color:#6b4710}
+.demo b{display:block;margin-bottom:2px}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.f label{font-size:.82rem;font-weight:600;color:var(--ink-2);letter-spacing:.03em;display:flex;justify-content:space-between}
+.f input{font:inherit;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fffdf3;color:var(--ink);width:100%;transition:.2s}
+.f input:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 4px rgba(31,77,63,.14)}
+.pw{position:relative}
+.pw input{padding-right:70px}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;font:600 .82rem var(--sans);color:var(--forest);cursor:pointer;padding:8px 10px;border-radius:8px}
+.pw button:hover{background:var(--leaf)}
+.hint{font-size:.8rem;color:var(--kumkum);min-height:1.2em}
+.row{display:flex;justify-content:space-between;align-items:center;margin:4px 0 22px;font-size:.9rem;gap:10px}
+.ck{display:flex;gap:9px;align-items:center;cursor:pointer;color:var(--ink-2)}
+.ck input{accent-color:var(--forest);width:17px;height:17px}
+.row a{color:var(--forest);font-weight:500}
+.btn{width:100%;padding:16px;border-radius:999px;border:0;background:var(--forest);color:#fff;font:600 1rem var(--sans);cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn:hover:not(:disabled){background:var(--forest-d);transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--forest);border:1.5px solid var(--forest);margin-top:10px}
+.btn.ghost:hover:not(:disabled){background:var(--forest);color:#fff}
+.alert{display:none;margin-bottom:16px;padding:12px 14px;border-radius:12px;background:#fdeceb;border:1px solid rgba(183,58,34,.4);color:#7a2413;font-size:.88rem}
+.spin{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:none}
+.busy .spin{display:block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.step{display:none}.step.on{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.otp{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:8px 0 6px}
+.otp input{text-align:center;font:600 1.6rem var(--serif);padding:14px 0;border:1.5px solid var(--line);border-radius:12px;background:#fffdf3;width:100%}
+.otp input:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 4px rgba(31,77,63,.14)}
+.note{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:.82rem;color:var(--ink-2);display:flex;gap:10px}
+.note::before{content:"🔒";filter:grayscale(.3)}
+.back{display:inline-block;margin-top:22px;font-size:.88rem;color:var(--ink-2)}
+.timer{font-size:.85rem;color:var(--ink-2);text-align:center;margin-top:12px}
+@media (max-width:900px){
+  body{grid-template-columns:1fr}
+  .side{padding:28px 6vw;min-height:0}
+  .leafcard,.side h2,.side .sub,.side .foot{display:none}
+  .side::after{font-size:12rem;bottom:-70px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <div class="brand"><span class="mark">ॐ</span><span><b>Vedamata Seva Trust</b><small>Internal admin</small></span></div>
+  <div>
+    <div class="leafcard"><div class="deva">सेवा परमो धर्मः</div><p>Every donation received here sustains free Vedic education. Handle donor details with care.</p></div>
+    <h2>Stewardship, recorded with care.</h2>
+    <p class="sub">Sign in to review donations, receipts and reports for the Trust.</p>
+  </div>
+  <div class="foot">Authorised trust staff only. Activity on this portal may be logged.</div>
+</aside>
+
+<main>
+  <div class="box">
+    <div class="tag">Admin portal</div>
+
+    <!-- STEP 1 -->
+    <form class="step on" id="s1" novalidate>
+      <h1>Welcome back</h1>
+      <p class="lead">Sign in with your trust admin account.</p>
+      <div class="demo" id="demo"><b>Demo mode</b>No server is connected, so any username, password and 6-digit code will pass. Set <code>AUTH_CONFIG</code> in this file before deploying.</div>
+      <div class="alert" id="err" role="alert"></div>
+      <div class="f"><label for="u">Username or email</label><input id="u" autocomplete="username" autocapitalize="none" spellcheck="false" autofocus></div>
+      <div class="f">
+        <label for="p">Password <span class="hint" id="caps"></span></label>
+        <div class="pw"><input id="p" type="password" autocomplete="current-password"><button type="button" id="tg" aria-label="Show password">Show</button></div>
+      </div>
+      <div class="row">
+        <label class="ck"><input type="checkbox" id="rm"> Trust this device for 7 days</label>
+        <a href="mailto:info@vedamata.in?subject=Admin%20password%20reset">Forgot password?</a>
+      </div>
+      <button class="btn" type="submit" id="go"><span class="spin"></span><span id="gol">Continue</span></button>
+      <div class="timer" id="lock" style="display:none"></div>
+    </form>
+
+    <!-- STEP 2 -->
+    <form class="step" id="s2" novalidate>
+      <h1>Verify it’s you</h1>
+      <p class="lead">Enter the 6-digit code from your authenticator app.</p>
+      <div class="alert" id="err2" role="alert"></div>
+      <div class="otp" id="otp" role="group" aria-label="6-digit code">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
+        <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+      </div>
+      <p class="hint" id="oh" style="margin-bottom:16px"></p>
+      <button class="btn" type="submit" id="vb"><span class="spin"></span><span>Verify and sign in</span></button>
+      <button class="btn ghost" type="button" id="bk">Back</button>
+    </form>
+
+    <div class="note">Access is limited to authorised trustees and staff. If you cannot sign in, contact the Trust administrator.</div>
+    <a class="back" href="seva-trust.html">← Back to Seva Trust website</a>
+  </div>
+</main>
+
+<script>
+/* ============================================================
+   AUTH CONFIG
+   Real authentication MUST happen on your server. This page only
+   collects credentials and sends them over HTTPS to your API.
+   Leave loginUrl empty to run in demo mode (accepts anything).
+   Expected API:
+     POST loginUrl  {username,password,remember}  -> {ok:true, otpRequired:true|false} | {ok:false,message}
+     POST verifyUrl {code}                        -> {ok:true} | {ok:false,message}
+   The server should set an HttpOnly, Secure, SameSite session cookie
+   and enforce rate limiting and lockout (the cooldown here is cosmetic).
+   ============================================================ */
+var AUTH_CONFIG={
+  loginUrl:'',
+  verifyUrl:'',
+  redirect:'admin-dashboard.html',
+  maxAttempts:5,
+  cooldownSeconds:60
+};
+
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var demo=!AUTH_CONFIG.loginUrl;
+  if(demo)$('#demo').style.display='block';
+  var fails=0,locked=false;
+
+  /* show/hide + caps lock */
+  $('#tg').onclick=function(){var p=$('#p'),s=p.type==='password';p.type=s?'text':'password';this.textContent=s?'Hide':'Show';this.setAttribute('aria-label',s?'Hide password':'Show password')};
+  $('#p').addEventListener('keyup',function(e){$('#caps').textContent=(e.getModifierState&&e.getModifierState('CapsLock'))?'Caps Lock is on':''});
+
+  function busy(b,on){b.classList.toggle('busy',on);b.disabled=on}
+  function show(el,msg){el.textContent=msg;el.style.display='block'}
+  function post(url,body){
+    return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify(body)}).then(function(r){return r.json()});
+  }
+  function fail(el,msg){
+    fails++;show(el,msg||'Those details did not match. Please try again.');
+    if(fails>=AUTH_CONFIG.maxAttempts)lock();
+  }
+  function lock(){
+    locked=true;var t=AUTH_CONFIG.cooldownSeconds,b=$('#go'),l=$('#lock');b.disabled=true;l.style.display='block';
+    (function tick(){
+      if(t<=0){locked=false;fails=0;b.disabled=false;l.style.display='none';$('#err').style.display='none';return}
+      l.textContent='Too many attempts. Try again in '+t+'s';t--;setTimeout(tick,1000);
+    })();
+  }
+  function done(){
+    $('#s1').classList.remove('on');$('#s2').classList.remove('on');
+    document.querySelector('.box').insertAdjacentHTML('afterbegin','<h1>Signed in</h1><p class="lead">Taking you to the dashboard…</p>');
+    setTimeout(function(){location.href=AUTH_CONFIG.redirect},700);
+  }
+
+  /* step 1 */
+  $('#s1').addEventListener('submit',function(e){
+    e.preventDefault();if(locked)return;
+    var u=$('#u').value.trim(),p=$('#p').value,err=$('#err'),b=$('#go');
+    err.style.display='none';
+    if(!u||!p){show(err,'Please enter your username and password.');return}
+    busy(b,true);
+    var run=demo?Promise.resolve({ok:true,otpRequired:true}):post(AUTH_CONFIG.loginUrl,{username:u,password:p,remember:$('#rm').checked});
+    run.then(function(r){
+      busy(b,false);
+      if(!r.ok)return fail(err,r.message);
+      if(r.otpRequired){$('#s1').classList.remove('on');$('#s2').classList.add('on');$('#otp input').focus()}else done();
+    }).catch(function(){busy(b,false);show(err,'Could not reach the server. Check your connection and try again.')});
+  });
+
+  /* step 2: OTP inputs */
+  var cells=[].slice.call(document.querySelectorAll('#otp input'));
+  cells.forEach(function(c,i){
+    c.addEventListener('input',function(){c.value=c.value.replace(/\D/g,'').slice(-1);if(c.value&&cells[i+1])cells[i+1].focus();if(cells.every(function(x){return x.value}))$('#s2').requestSubmit()});
+    c.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!c.value&&cells[i-1]){cells[i-1].focus()}});
+    c.addEventListener('paste',function(e){
+      var d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(!d)return;e.preventDefault();
+      d.split('').forEach(function(ch,k){cells[k].value=ch});(cells[Math.min(d.length,5)]).focus();
+      if(d.length===6)$('#s2').requestSubmit();
+    });
+  });
+  $('#bk').onclick=function(){$('#s2').classList.remove('on');$('#s1').classList.add('on');cells.forEach(function(c){c.value=''});$('#p').focus()};
+  $('#s2').addEventListener('submit',function(e){
+    e.preventDefault();var code=cells.map(function(c){return c.value}).join(''),err=$('#err2'),b=$('#vb');err.style.display='none';
+    if(code.length<6){show(err,'Please enter all 6 digits.');return}
+    busy(b,true);
+    var run=demo?Promise.resolve({ok:true}):post(AUTH_CONFIG.verifyUrl,{code:code});
+    run.then(function(r){busy(b,false);if(r.ok)done();else{cells.forEach(function(c){c.value=''});cells[0].focus();show(err,r.message||'That code was not correct.')}})
+       .catch(function(){busy(b,false);show(err,'Could not reach the server. Try again.')});
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vedamātā | Sri Shankara Vedabhyasa Samithi — Learn the Veda</title>
+<meta name="description" content="Online and weekend Vedic classes from Sri Shankara Vedabhyasa Samithi. Learn Krishna Yajurveda, Sri Rudram and Nitya Karmas, free of cost.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F1DE; --leaf:#E8E2C3; --leaf-2:#D9D1A8;
+  --ink:#1B2A22; --ink-2:#4A5B50;
+  --forest:#1F4D3F; --forest-d:#0F2A21;
+  --turmeric:#E0932B; --kumkum:#B73A22;
+  --line:rgba(27,42,34,.16);
+  --serif:'Newsreader',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif; --deva:'Tiro Devanagari Sanskrit',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px;
+  background-image:radial-gradient(rgba(110,90,30,.05) 1px,transparent 1px);background-size:22px 22px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+.deva{font-family:var(--deva)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--kumkum);font-weight:600;margin-bottom:14px}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.lead{color:var(--ink-2);font-size:1.12rem;max-width:60ch}
+section{padding:92px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:.98rem;text-decoration:none;border:1.5px solid var(--forest);cursor:pointer;font-family:inherit;transition:.2s}
+.btn.fill{background:var(--forest);color:#fff}
+.btn.fill:hover{background:var(--forest-d);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--forest)}
+.btn.ghost:hover{background:var(--forest);color:#fff}
+.btn.sun{background:var(--turmeric);border-color:var(--turmeric);color:#1b1304}
+.btn.sun:hover{filter:brightness(1.07);transform:translateY(-1px)}
+:focus-visible{outline:3px solid var(--turmeric);outline-offset:3px}
+
+/* palm-leaf */
+.leaf{position:relative;background:repeating-linear-gradient(0deg,rgba(110,90,30,.07) 0 1px,transparent 1px 7px),linear-gradient(180deg,#EFE9CC,#E3DCB8);
+  border:1px solid rgba(110,90,30,.28);border-radius:16px;padding:28px 58px;box-shadow:inset 0 1px 0 #fff9,0 14px 26px -16px rgba(15,42,33,.45)}
+.leaf::before,.leaf::after{content:"";position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--paper);box-shadow:inset 0 2px 3px rgba(0,0,0,.4)}
+.leaf::before{left:20px}.leaf::after{right:20px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(245,241,222,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:38px;width:auto}
+.brand .mark{width:38px;height:38px;border-radius:50%;background:var(--forest);color:var(--turmeric);display:grid;place-items:center;font-family:var(--deva);font-size:1.3rem}
+.brand b{font-family:var(--serif);font-size:1.25rem;display:block;line-height:1}
+.brand small{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+nav ul{display:flex;gap:26px;list-style:none;align-items:center}
+nav a{text-decoration:none;font-size:.95rem;font-weight:500;color:var(--ink-2)}
+nav a:hover{color:var(--forest)}
+nav a.seva{color:var(--kumkum);font-weight:600}
+.menu{display:none;background:none;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}
+
+/* hero */
+.hero{padding:70px 0 90px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-180px;top:-160px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(224,147,43,.28),transparent 65%)}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
+.hero .sk{font-family:var(--deva);font-size:1.35rem;color:var(--forest);margin-bottom:18px}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.4rem);margin-bottom:22px}
+.hero h1 em{color:var(--kumkum);font-style:italic}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero .trust{margin-top:34px;display:flex;gap:26px;flex-wrap:wrap;color:var(--ink-2);font-size:.92rem}
+.hero .trust span::before{content:"✦";color:var(--turmeric);margin-right:8px}
+.stack{position:relative;height:420px}
+.stack .leaf{position:absolute;left:0;right:0;padding:22px 52px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.stack .leaf:nth-child(1){top:0;transform:rotate(-3deg)}
+.stack .leaf:nth-child(2){top:120px;transform:rotate(1.5deg) translateX(14px)}
+.stack .leaf:nth-child(3){top:240px;transform:rotate(-1.5deg)}
+.stack:hover .leaf:nth-child(1){transform:rotate(-2deg) translateY(-14px)}
+.stack:hover .leaf:nth-child(3){transform:rotate(-1deg) translateY(14px)}
+.stack small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--kumkum);font-weight:600}
+.stack h3{font-size:1.5rem;margin:4px 0 6px}
+.stack p{font-size:.93rem;color:var(--ink-2)}
+.stack .deva{position:absolute;right:56px;top:14px;font-size:1.6rem;color:rgba(31,77,63,.5)}
+
+/* stats */
+.stats{background:var(--forest);color:var(--leaf);padding:44px 0}
+.stats .row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stats b{display:block;font-family:var(--serif);font-size:2.9rem;color:#fff;line-height:1}
+.stats span{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+
+/* nitya karma sky */
+.nitya{background:var(--forest-d);color:var(--leaf)}
+.nitya h2{color:#fff}
+.nitya .lead{color:#c9d3c3}
+.nitya .eyebrow{color:var(--turmeric)}
+.sky-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:34px;margin-top:40px;align-items:stretch}
+.sky{border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#000}
+.sky svg{display:block;width:100%;height:auto}
+.slider{margin-top:20px}
+.slider label{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:#9fb3a5}
+input[type=range]{width:100%;height:6px;-webkit-appearance:none;appearance:none;background:linear-gradient(90deg,#F6B98A,#7DBBE6,#F2A65A,#2B2F5E);border-radius:6px;margin-top:10px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--turmeric);border:4px solid var(--forest-d);box-shadow:0 0 0 2px var(--turmeric);cursor:grab}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--turmeric);border:4px solid var(--forest-d);cursor:grab}
+.sandhya{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:12px}
+.sandhya .deva{font-size:1.8rem;color:var(--turmeric)}
+.sandhya h3{color:#fff;font-size:1.8rem}
+.sandhya p{color:#c9d3c3}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.chips span{font-size:.8rem;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:#e6ecdf}
+
+/* path */
+.path-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;margin-top:44px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:14px}
+.lvl{text-align:left;border:1.5px solid var(--line);background:rgba(255,255,255,.5);border-radius:14px;padding:18px 20px;cursor:pointer;font-family:inherit;color:inherit;transition:.25s;display:flex;gap:16px;align-items:center}
+.lvl:nth-child(2){margin-left:22px}.lvl:nth-child(3){margin-left:44px}
+.lvl .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--leaf);font-family:var(--serif);font-size:1.3rem;font-weight:600;flex:none}
+.lvl b{display:block;font-family:var(--serif);font-size:1.25rem}
+.lvl small{color:var(--ink-2)}
+.lvl[aria-selected=true]{background:var(--forest);color:#fff;border-color:var(--forest);transform:translateX(6px)}
+.lvl[aria-selected=true] .n{background:var(--turmeric);color:#1b1304}
+.lvl[aria-selected=true] small{color:#c9d3c3}
+.panel{display:none}.panel.on{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel h3{font-size:1.9rem;margin-bottom:14px}
+.panel ul{list-style:none;display:grid;gap:10px}
+.panel li{display:flex;gap:12px;align-items:flex-start;padding-bottom:10px;border-bottom:1px dashed rgba(110,90,30,.35)}
+.panel li::before{content:"ॐ";font-family:var(--deva);color:var(--kumkum);line-height:1.6}
+.finder{margin-top:60px;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;background:var(--leaf);border-radius:24px;padding:40px;border:1px solid rgba(110,90,30,.25)}
+.finder h3{font-size:1.9rem;margin-bottom:10px}
+.finder .q{font-family:var(--serif);font-size:1.5rem;min-height:3.2em;margin-bottom:18px}
+.finder .ans{display:flex;gap:12px;flex-wrap:wrap}
+.finder .bar{height:5px;background:rgba(27,42,34,.12);border-radius:5px;margin-bottom:20px;overflow:hidden}
+.finder .bar i{display:block;height:100%;width:0;background:var(--kumkum);transition:width .4s}
+.finder .res{font-family:var(--serif);font-size:1.5rem}
+
+/* journey */
+.journey{background:linear-gradient(180deg,transparent,rgba(217,209,168,.35))}
+.tl{position:relative;margin-top:50px;padding-left:0}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:repeating-linear-gradient(180deg,var(--kumkum) 0 8px,transparent 8px 16px)}
+.tl .it{position:relative;width:calc(50% - 36px);margin-bottom:38px}
+.tl .it:nth-child(even){margin-left:calc(50% + 36px)}
+.tl .it::after{content:"";position:absolute;top:34px;width:18px;height:18px;border-radius:50%;background:var(--turmeric);border:4px solid var(--paper);box-shadow:0 0 0 2px var(--kumkum)}
+.tl .it:nth-child(odd)::after{right:-45px}
+.tl .it:nth-child(even)::after{left:-45px}
+.tl time{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--kumkum);font-weight:600}
+.tl h3{font-size:1.4rem;margin:4px 0 6px}
+.tl p{color:var(--ink-2);font-size:.95rem}
+.chain{display:flex;gap:10px;margin-top:20px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory}
+.chain div{flex:1 0 190px;scroll-snap-align:start;background:#fff9;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:.9rem;position:relative}
+.chain div b{display:block;font-family:var(--serif);font-size:1.05rem;margin-bottom:2px}
+.chain div:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--kumkum);z-index:2;font-weight:700}
+
+/* founder */
+.founder-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:200px 200px 18px 18px;overflow:hidden;background:var(--leaf-2);border:6px solid var(--leaf);box-shadow:0 24px 40px -24px rgba(15,42,33,.6)}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait .ph{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--deva);font-size:5rem;color:rgba(31,77,63,.35)}
+.gurus{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.gurus div{border-left:3px solid var(--turmeric);padding:4px 0 4px 14px;font-size:.93rem;color:var(--ink-2)}
+.gurus b{display:block;color:var(--ink);font-family:var(--serif);font-size:1.05rem}
+.awards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.awards .leaf{padding:20px 50px}
+.awards h4{font-family:var(--serif);font-size:1.15rem;margin-bottom:4px}
+.awards p{font-size:.9rem;color:var(--ink-2)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+.gal button{border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:1;cursor:zoom-in;background:var(--leaf-2);position:relative}
+.gal button:nth-child(1),.gal button:nth-child(6){grid-column:span 2;grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal button:hover img{transform:scale(1.06)}
+.gal button.missing::after{content:"ॐ";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--deva);font-size:3rem;color:rgba(31,77,63,.35)}
+dialog{border:0;background:transparent;max-width:92vw;margin:auto}
+dialog::backdrop{background:rgba(10,24,18,.88)}
+dialog img{max-height:86vh;border-radius:12px}
+dialog form{position:absolute;top:-14px;right:-6px}
+dialog .x{width:38px;height:38px;border-radius:50%;border:0;background:var(--turmeric);font-size:1.1rem;cursor:pointer}
+
+/* seva band */
+.seva-band{background:var(--forest);color:#e6ecdf;padding:76px 0;position:relative;overflow:hidden}
+.seva-band::after{content:"ॐ";position:absolute;right:4%;top:-40px;font-family:var(--deva);font-size:20rem;color:rgba(255,255,255,.05);line-height:1}
+.seva-band .row{display:flex;justify-content:space-between;gap:30px;align-items:center;flex-wrap:wrap;position:relative}
+.seva-band h2{color:#fff;max-width:20ch}
+.seva-band p{max-width:52ch;margin-top:12px;color:#c9d3c3}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:46px;margin-top:44px}
+.info{display:grid;gap:18px;align-content:start}
+.info a,.info div{display:flex;gap:14px;align-items:center;text-decoration:none;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.55)}
+.info i{width:42px;height:42px;border-radius:50%;background:var(--forest);color:var(--leaf);display:grid;place-items:center;font-style:normal;flex:none}
+.info small{display:block;color:var(--ink-2);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.info b{font-family:var(--serif);font-size:1.2rem}
+form.card{background:#fffdf3;border:1px solid var(--line);border-radius:20px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f label,.f legend{font-size:.82rem;font-weight:600;color:var(--ink-2);letter-spacing:.04em}
+.f input,.f select,.f textarea{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(31,77,63,.15)}
+.f .err{display:none;color:var(--kumkum);font-size:.8rem}
+.f.bad .err{display:block}.f.bad input{border-color:var(--kumkum)}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;padding:11px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:#fff;font-weight:500;font-size:.95rem}
+.seg input:checked+span{background:var(--forest);color:#fff;border-color:var(--forest)}
+.seg input:focus-visible+span{outline:3px solid var(--turmeric)}
+.ok{display:none;grid-column:1/-1;text-align:center;padding:30px}
+.ok .deva{font-size:3rem;color:var(--forest)}
+
+footer{background:var(--forest-d);color:#b9c6bb;padding:46px 0;font-size:.92rem}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{text-decoration:none;margin-right:18px}
+footer a:hover{color:#fff}
+
+.rv{transition:opacity .7s,transform .7s}
+.js .rv{opacity:0;transform:translateY(18px)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
+@media (max-width:920px){
+  section{padding:68px 0}
+  nav ul{display:none;position:absolute;top:72px;left:0;right:0;background:var(--paper);flex-direction:column;align-items:flex-start;padding:20px 4vw 26px;border-bottom:1px solid var(--line);gap:16px}
+  nav ul.open{display:flex}
+  .menu{display:block}
+  .hero .grid,.sky-grid,.path-grid,.finder,.founder-grid,.contact-grid{grid-template-columns:1fr}
+  .stack{height:400px}
+  .stats .row{grid-template-columns:1fr 1fr;row-gap:28px}
+  .tl::before{left:14px}
+  .tl .it,.tl .it:nth-child(even){width:auto;margin-left:44px}
+  .tl .it:nth-child(odd)::after,.tl .it:nth-child(even)::after{left:-39px;right:auto}
+  .gal{grid-template-columns:1fr 1fr}
+  .gurus,.awards,form.card{grid-template-columns:1fr}
+  .leaf{padding:24px 44px}
+  .portrait{max-width:340px;margin-inline:auto}
+  .lvl:nth-child(2),.lvl:nth-child(3){margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Vedamātā home">
+      <img src="https://vedamata.in/assets/logo.svg" alt="Vedamātā" onerror="this.outerHTML='<span class=&quot;mark&quot;>ॐ</span>'">
+      <span><b>Vedamātā</b><small>Sri Shankara Vedabhyasa Samithi</small></span>
+    </a>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a href="#nitya">Nitya Karma</a></li>
+        <li><a href="#path">Learning Path</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#founder">Founder</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a class="seva" href="seva-trust.html">Seva Trust</a></li>
+        <li><a class="btn fill" href="#contact" style="color:#fff;padding:10px 20px">Join a class</a></li>
+      </ul>
+    </nav>
+    <button class="menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="sk">वेदो नित्यमधीयताम्</div>
+      <h1>The Veda is learned by ear, kept in the <em>voice</em>, lived every day.</h1>
+      <p class="lead">Online and weekend classes in Krishna Yajurveda, Sri Rudram and the Nitya Karmas, taught free of cost to every Dvija who wishes to begin, wherever life has taken them.</p>
+      <div class="cta">
+        <a class="btn fill" href="#path">Find your level →</a>
+        <a class="btn ghost" href="#contact">Join a class</a>
+      </div>
+      <div class="trust"><span>Blessed by the Sringeri &amp; Kanchi Jagadgurus</span><span>Since 2018</span><span>Students across the world</span></div>
+    </div>
+    <div class="stack" aria-label="Three levels of study">
+      <div class="leaf"><span class="deva">१</span><small>Level 1 · Foundation</small><h3>Mukhya Sooktas &amp; Sri Rudram</h3><p>Swara-sahita Sandhyavandanam and the process of Nitya &amp; Naimittika Karmas.</p></div>
+      <div class="leaf"><span class="deva">२</span><small>Level 2 · Depth</small><h3>Mahaanyaasam &amp; Upanishads</h3><p>Aruna Prashna, Taittariya and Maha Narayana Upanishad, Udaka Shanti.</p></div>
+      <div class="leaf"><span class="deva">३</span><small>Level 3 · Mastery</small><h3>Krishna Yajurvedam</h3><p>Advanced lessons from the Krishna Yajurvedam.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap row">
+    <div><b data-count="2018" data-plain="1">2018</b><span>Inaugurated</span></div>
+    <div><b data-count="150">0</b><span>+ Shiksharthis worldwide</span></div>
+    <div><b data-count="3">0</b><span>Progressive levels</span></div>
+    <div><b>Free</b><span>Vedam teaching</span></div>
+  </div>
+</div>
+
+<!-- NITYA KARMA -->
+<section class="nitya" id="nitya">
+  <div class="wrap">
+    <div class="eyebrow rv">A day of Nitya Karma</div>
+    <h2 class="rv" style="max-width:20ch">Follow the sun. The practice follows you.</h2>
+    <p class="lead rv" style="margin-top:14px">Move through the day and see where daily practice sits. Each lesson at Vedamātā is built so you can carry it home.</p>
+    <div class="sky-grid">
+      <div>
+        <div class="sky">
+          <svg viewBox="0 0 800 330" role="img" aria-label="Sun moving across the sky">
+            <defs>
+              <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#F6B98A"/><stop id="s2" offset="1" stop-color="#FBE3B8"/></linearGradient>
+              <radialGradient id="glow"><stop offset="0" stop-color="#FFE29A" stop-opacity=".9"/><stop offset="1" stop-color="#FFE29A" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="800" height="330" fill="url(#sg)"/>
+            <path id="arc" d="M60 270 Q400 -60 740 270" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="4 8"/>
+            <circle id="glw" r="70" fill="url(#glow)"/><circle id="sun" r="24" fill="#FFD46B"/>
+            <path d="M0 290 Q120 250 240 282 T480 276 T800 270 V330 H0Z" fill="#1F4D3F"/>
+            <path d="M0 308 Q200 280 400 306 T800 296 V330 H0Z" fill="#0F2A21"/>
+            <g fill="#0F2A21"><path d="M610 280 l14 -46 l14 46Z"/><rect x="617" y="228" width="14" height="6"/><path d="M640 282 l22 -70 l22 70Z"/><rect x="653" y="204" width="18" height="8"/><path d="M684 280 l12 -38 l12 38Z"/></g>
+          </svg>
+        </div>
+        <div class="slider"><label for="day">Drag to move through the day</label><input id="day" type="range" min="0" max="100" value="8"></div>
+      </div>
+      <div class="sandhya" aria-live="polite">
+        <div class="deva" id="sk">प्रातःसन्ध्या</div>
+        <h3 id="st">Prātaḥ Sandhyā</h3>
+        <p id="sp">Begin the day with Sandhyavandanam. Level 1 teaches the Swara-sahita mantras so that the daily practice is recited correctly from the first lesson.</p>
+        <div class="chips"><span>Sandhyavandanam · Level 1</span><span>Brahmayajnam · Level 1</span><span>Nitya Swadhyaya · any quiet hour</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATH -->
+<section id="path">
+  <div class="wrap">
+    <div class="eyebrow rv">The learning path</div>
+    <h2 class="rv" style="max-width:18ch">Three levels, one steady climb.</h2>
+    <div class="path-grid">
+      <div class="steps" role="tablist" aria-label="Levels">
+        <button class="lvl" role="tab" aria-selected="true" data-p="p1"><span class="n">1</span><span><b>Level 1</b><small>Foundation of daily practice</small></span></button>
+        <button class="lvl" role="tab" aria-selected="false" data-p="p2"><span class="n">2</span><span><b>Level 2</b><small>Depth in Yajurveda texts</small></span></button>
+        <button class="lvl" role="tab" aria-selected="false" data-p="p3"><span class="n">3</span><span><b>Level 3</b><small>Advanced Krishna Yajurvedam</small></span></button>
+      </div>
+      <div class="leaf" style="padding:34px 62px">
+        <div class="panel on" id="p1"><h3>Level 1</h3><ul><li>All Mukhya Sooktas</li><li>Sri Rudram</li><li>Swara Sahita Sandhya Vandana Mantras</li><li>Introduction to all Nitya &amp; Naimittaka Karmas process</li><li>Brahmayajnam</li></ul></div>
+        <div class="panel" id="p2"><h3>Level 2</h3><ul><li>Mahaanyaasam</li><li>Aruna Prashna</li><li>Taittariya Upanishad</li><li>Maha Narayana Upanishad</li><li>Udaka Shanti</li></ul></div>
+        <div class="panel" id="p3"><h3>Level 3</h3><ul><li>Advanced lessons from Krishna Yajurvedam</li></ul></div>
+      </div>
+    </div>
+
+    <div class="finder rv">
+      <div>
+        <div class="eyebrow">Level finder</div>
+        <h3>Not sure where to begin?</h3>
+        <p class="lead">Four quick questions point you to the right class.</p>
+      </div>
+      <div>
+        <div class="bar"><i id="fb"></i></div>
+        <div class="q" id="fq"></div>
+        <div class="ans" id="fa"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey" id="journey">
+  <div class="wrap">
+    <div class="eyebrow rv">Our journey</div>
+    <h2 class="rv" style="max-width:20ch">From five students to a worldwide classroom.</h2>
+    <div class="chain rv" aria-label="Lineage of blessings">
+      <div><b>Sri Adi Shankaracharya</b>Founded the four Amnaya Peethams and the Moolamnaya Sarvagnya Peetham</div>
+      <div><b>Sringeri &amp; Kanchi Peethams</b>Centres of spiritual wisdom</div>
+      <div><b>Ubhaya Jagadgurus</b>Blessings and guidance of both Peethams</div>
+      <div><b>Samithi</b>Sri Shankara Vedabhyasa Samithi</div>
+      <div><b>Shiksharthis</b>Learning online across the world</div>
+    </div>
+    <div class="tl">
+      <div class="it rv"><div class="leaf"><time>May 2018 · Vilambi year, Vaishakha</time><h3>The Samithi is inaugurated</h3><p>Launched with the blessings of the Sringeri and Kanchi Jagadgurus and elders, beginning with just five Shiksharthis.</p></div></div>
+      <div class="it rv"><div class="leaf"><time>Growth</time><h3>150+ students, one online classroom</h3><p>Dvijas from many parts of the world now study Vedam together through the online platform.</p></div></div>
+      <div class="it rv"><div class="leaf"><time>29 July 2023 · Ekadashi</time><h3>Weekend classes begin in Delhi</h3><p>Inaugurated at the Kanchi Kamakoti Cultural Centre with the blessings of Jagadguru Sri Sri Sri Shankara Vijayendra Saraswati Swami.</p></div></div>
+      <div class="it rv"><div class="leaf"><time>October 2024</time><h3>Honoured by Sringeri Mutt</h3><p>Recognition for “Vaidikamaarga Pravardhaka Krishi”, with the guidance of the Jagadgurus of Sringeri Sri Sarada Peetham.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder">
+  <div class="wrap founder-grid">
+    <div class="portrait rv"><div class="ph">ॐ</div><img src="https://vedamata.in/assets/vedamata_founder_img.png" alt="Sri Sriram Sharma Kovvali" onerror="this.remove()"></div>
+    <div class="rv">
+      <div class="eyebrow">Founder</div>
+      <h2>Sri Kovvali Srirama Chandra Murthy</h2>
+      <p class="lead" style="margin-top:6px;font-style:italic;font-family:var(--serif)">Widely known as Sriram Sharma Kovvali</p>
+      <p style="margin-top:16px;color:var(--ink-2)">Holding dual post-graduate degrees (MBA in Marketing and in Operations Management), he has been settled in Delhi for over two decades. His parents are from Tanuku and Iragavaram Agraharam in West Godavari, Andhra Pradesh. He actively spreads awareness of Nityakarmas and Vedic studies and offers Vedam teaching free of cost.</p>
+      <div class="gurus">
+        <div><b>Brahmasri Manjunath Sharma</b>Mattur, Karnataka — Krishna Yajurveda; disciple of Brahmasri Mattur Keshava Avadhani</div>
+        <div><b>Brahmasri Ramesh Dravid</b>Continuing studies; younger brother of Maha Mahopadhyaya Dr. Mani Dravid</div>
+      </div>
+      <div class="awards">
+        <div class="leaf"><h4>Sringeri Mutt award</h4><p>“Vaidikamaarga Pravardhaka Krishi”, October 2024.</p></div>
+        <div class="leaf"><h4>SEWA award · Spiritual</h4><p>Samaikya Telugu Employees Welfare Association, New Delhi.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow rv">Gallery</div>
+    <h2 class="rv">Moments from the classroom.</h2>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+<dialog id="lb"><form method="dialog"><button class="x" aria-label="Close">✕</button></form><img alt="Gallery photo enlarged"></dialog>
+
+<!-- SEVA BAND -->
+<div class="seva-band">
+  <div class="wrap row">
+    <div>
+      <div class="eyebrow" style="color:var(--turmeric)">Vedamata Seva Trust</div>
+      <h2>Help keep Vedam free for the next student.</h2>
+      <p>Every class here is taught without a fee. Your seva sustains teachers, study material and the classrooms that carry the tradition forward.</p>
+    </div>
+    <a class="btn sun" href="seva-trust.html">Visit the Seva Trust →</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow rv">Join a class</div>
+    <h2 class="rv">Write to us. We will guide you.</h2>
+    <div class="contact-grid">
+      <div class="info rv">
+        <a href="tel:9716021144"><i>☎</i><span><small>Phone</small><b>9716021144</b></span></a>
+        <a href="mailto:info@vedamata.in"><i>✉</i><span><small>Email</small><b>info@vedamata.in</b></span></a>
+        <div><i>⌖</i><span><small>Location</small><b>Delhi, India</b></span></div>
+      </div>
+      <form class="card rv" id="cf" novalidate>
+        <div class="f"><label for="fn">Full name *</label><input id="fn" required autocomplete="name"><span class="err">Please provide your name</span></div>
+        <div class="f"><label for="go">Gotram</label><input id="go"></div>
+        <div class="f"><label>Gender</label><div class="seg"><label><input type="radio" name="g" value="Male" checked><span>Male</span></label><label><input type="radio" name="g" value="Female"><span>Female</span></label></div></div>
+        <div class="f"><label>Upanayana Sanskaram</label><div class="seg"><label><input type="radio" name="u" value="Yes" checked><span>Yes</span></label><label><input type="radio" name="u" value="No"><span>No</span></label></div></div>
+        <div class="f"><label for="em">Email ID *</label><input id="em" type="email" required autocomplete="email"><span class="err">Please provide a valid email</span></div>
+        <div class="f"><label for="ph">Phone number</label><input id="ph" type="tel" autocomplete="tel"></div>
+        <div class="f full"><label for="lo">Location *</label><input id="lo" required><span class="err">Please provide your location</span></div>
+        <div class="f full"><label for="ms">Message</label><textarea id="ms" rows="4" placeholder="Tell us a little about your Vedic study so far"></textarea></div>
+        <div class="f full"><button class="btn fill" type="submit" style="justify-self:start">Send message →</button></div>
+        <div class="ok" id="ok"><div class="deva">ॐ</div><h3>Thank you</h3><p class="lead" style="margin:6px auto 0">We have received your message and will get back to you shortly.</p></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>© 2026 Vedamātā · Sri Shankara Vedabhyasa Samithi</div>
+    <div><a href="#nitya">Nitya Karma</a><a href="#path">Courses</a><a href="seva-trust.html">Seva Trust</a><a href="#contact">Contact</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+
+  /* mobile menu */
+  var mb=$('.menu'),ml=$('#menu');
+  mb.addEventListener('click',function(){var o=ml.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+  $$('#menu a').forEach(function(a){a.addEventListener('click',function(){ml.classList.remove('open')})});
+
+  /* reveal + counters */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  $$('.rv').forEach(function(el){io.observe(el)});
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;co.unobserve(e.target);
+    var el=e.target,to=+el.dataset.count;if(el.dataset.plain)return;
+    var t0=performance.now();(function tick(t){var p=Math.min((t-t0)/1200,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0);
+  })},{threshold:.6});
+  $$('[data-count]').forEach(function(el){co.observe(el)});
+
+  /* sun / sandhya */
+  var P0=[60,270],P1=[400,-60],P2=[740,270];
+  var keys=[[0,'#F6B98A','#FBE3B8'],[.15,'#8EC5E8','#E9F4FA'],[.5,'#4FA6E3','#CDE9F7'],[.85,'#F2A65A','#F9D6A0'],[1,'#2B2F5E','#C66B3D']];
+  function hex(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+  function mix(a,b,t){a=hex(a);b=hex(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+  function sky(t,k){for(var i=0;i<keys.length-1;i++){if(t<=keys[i+1][0]){var l=(t-keys[i][0])/(keys[i+1][0]-keys[i][0]);return mix(keys[i][k],keys[i+1][k],l)}}return keys[4][k]}
+  var data=[
+    ['प्रातःसन्ध्या','Prātaḥ Sandhyā','Begin the day with Sandhyavandanam. Level 1 teaches the Swara-sahita mantras so that the daily practice is recited correctly from the first lesson.'],
+    ['माध्याह्निकम्','Madhyāhnika','At midday the practice continues. Classes introduce the full process of the Nitya and Naimittika Karmas, so each step has its place.'],
+    ['सायंसन्ध्या','Sāyaṃ Sandhyā','Close the day with the evening Sandhyā. A few quiet minutes of Nitya Swadhyaya at home keep the week’s lessons alive.']
+  ];
+  var sun=$('#sun'),glw=$('#glw'),s1=$('#s1'),s2=$('#s2'),rg=$('#day'),last=-1;
+  function draw(){
+    var t=rg.value/100,u=1-t;
+    var x=u*u*P0[0]+2*u*t*P1[0]+t*t*P2[0],y=u*u*P0[1]+2*u*t*P1[1]+t*t*P2[1];
+    sun.setAttribute('cx',x);sun.setAttribute('cy',y);glw.setAttribute('cx',x);glw.setAttribute('cy',y);
+    s1.setAttribute('stop-color',sky(t,1));s2.setAttribute('stop-color',sky(t,2));
+    var i=t<.33?0:t<.66?1:2;
+    if(i!==last){last=i;$('#sk').textContent=data[i][0];$('#st').textContent=data[i][1];$('#sp').textContent=data[i][2]}
+  }
+  rg.addEventListener('input',draw);draw();
+
+  /* level tabs */
+  $$('.lvl').forEach(function(b){b.addEventListener('click',function(){
+    $$('.lvl').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+    $$('.panel').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.p)});
+  })});
+
+  /* level finder */
+  var Q=[
+    ['Have you undergone Upanayana Sanskaram?',function(y){return y?1:'R0'}],
+    ['Do you recite the Sandhyavandanam mantras with correct swara?',function(y){return y?2:'R1'}],
+    ['Have you learnt the Mukhya Sooktas, Sri Rudram and Brahmayajnam?',function(y){return y?3:'R1'}],
+    ['Have you completed Mahaanyaasam, Aruna Prashna and both Upanishads?',function(y){return y?'R3':'R2'}]
+  ];
+  var R={R0:'Our classes are meant for Dvijas who have undergone Upanayana. Write to us and we will guide you.',
+    R1:'Start with Level 1. You will build swara-correct Sandhyavandanam, the Mukhya Sooktas and Sri Rudram.',
+    R2:'You are ready for Level 2: Mahaanyaasam, Aruna Prashna, the Upanishads and Udaka Shanti.',
+    R3:'Level 3 is your path: advanced lessons from Krishna Yajurvedam.'};
+  var fq=$('#fq'),fa=$('#fa'),fb=$('#fb'),step=0;
+  function ask(){
+    fb.style.width=(step/4*100)+'%';fa.innerHTML='';
+    var q=Q[step];fq.textContent=q[0];
+    [['Yes',true],['Not yet',false]].forEach(function(o){
+      var b=document.createElement('button');b.className='btn '+(o[1]?'fill':'ghost');b.textContent=o[0];
+      b.onclick=function(){var n=q[1](o[1]);typeof n==='number'?(step=n,ask()):show(n)};fa.appendChild(b)
+    });
+  }
+  function show(k){
+    fb.style.width='100%';fq.className='q res';fq.textContent=R[k];fa.innerHTML='';
+    var a=document.createElement('a');a.className='btn sun';a.href='#contact';a.textContent='Write to us →';
+    a.onclick=function(){$('#ms').value='I would like to join. Level finder suggests: '+R[k]};
+    var r=document.createElement('button');r.className='btn ghost';r.textContent='Start again';r.onclick=function(){step=0;fq.className='q';ask()};
+    fa.appendChild(a);fa.appendChild(r);
+  }
+  step=0;ask();
+
+  /* gallery */
+  var ids=[1,2,3,10,11,12,13,14],g=$('#gal'),lb=$('#lb');
+  ids.forEach(function(n){
+    var b=document.createElement('button'),im=new Image();
+    im.alt='Vedamātā gallery photo '+n;im.loading='lazy';im.src='https://vedamata.in/assets/gallery/'+n+'.png';
+    im.onerror=function(){im.remove();b.classList.add('missing')};
+    b.appendChild(im);b.onclick=function(){if(im.parentNode){$('img',lb).src=im.src;lb.showModal()}};g.appendChild(b);
+  });
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+
+  /* contact form */
+  var cf=$('#cf');
+  cf.addEventListener('submit',function(e){
+    e.preventDefault();var good=true;
+    [['fn',function(v){return v.trim()}],['em',function(v){return /^\S+@\S+\.\S+$/.test(v)}],['lo',function(v){return v.trim()}]].forEach(function(r){
+      var el=$('#'+r[0]),ok=r[1](el.value);el.parentNode.classList.toggle('bad',!ok);if(!ok)good=false
+    });
+    if(!good)return;
+    /* TODO: POST the form values to your backend / email service here */
+    $$('.f',cf).forEach(function(f){f.style.display='none'});$('#ok').style.display='block';
+  });
+})();
+</script>
+</body>
+</html>
