@@ -55,7 +55,14 @@ const jsonLd = [
     logo: SITE.logo,
     email: SITE.email,
     telephone: `+91-${SITE.phone}`,
-    address: { "@type": "PostalAddress", addressLocality: "Delhi", addressCountry: "IN" },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "10/9A, 1st Floor, Janapriya Bungalow, Dowton Road, Macha Bolarum",
+      addressLocality: "Secunderabad",
+      addressRegion: "Telangana",
+      postalCode: "500010",
+      addressCountry: "IN",
+    },
     parentOrganization: { "@type": "EducationalOrganization", name: SITE.org, url: SITE.url },
     description: DESCRIPTION,
   },
@@ -110,7 +117,7 @@ export default function SevaTrustPage() {
                 <dt>Name</dt><dd>{SITE.trust}</dd>
                 <dt>Associated with</dt><dd>{SITE.org}</dd>
                 <dt>Founder</dt><dd>Sri Sriram Sharma Kovvali</dd>
-                <dt>Registered office</dt><dd>{SITE.city}</dd>
+                <dt>Registered office</dt><dd>{SITE.address}</dd>
                 <dt>Registration no.</dt><dd>{ph(TRUST_DETAILS.registrationNo)}</dd>
                 <dt>PAN</dt><dd>{ph(TRUST_DETAILS.pan)}</dd>
                 <dt>80G / 12A</dt><dd>{ph(TRUST_DETAILS.taxExemption, "[if applicable]")}</dd>

@@ -44,7 +44,14 @@ const jsonLd = {
   telephone: `+91-${SITE.phone}`,
   foundingDate: "2018-05",
   founder: { "@type": "Person", name: "Sri Kovvali Srirama Chandra Murthy", alternateName: "Sriram Sharma Kovvali" },
-  address: { "@type": "PostalAddress", addressLocality: "Delhi", addressCountry: "IN" },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "10/9A, 1st Floor, Janapriya Bungalow, Dowton Road, Macha Bolarum",
+    addressLocality: "Secunderabad",
+    addressRegion: "Telangana",
+    postalCode: "500010",
+    addressCountry: "IN",
+  },
   description:
     "Online and weekend Vedic classes in Krishna Yajurveda, Sri Rudram and the Nitya Karmas, taught free of cost.",
   hasOfferCatalog: {
