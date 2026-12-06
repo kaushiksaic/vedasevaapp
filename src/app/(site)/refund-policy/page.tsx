@@ -38,7 +38,7 @@ export default function RefundPage() {
         <li>
           <b>To cancel</b>, revoke the mandate in your UPI app (for UPI Autopay), in net banking or by contacting your bank (for
           e-mandates), or with your card issuer (for card mandates). You may also write to us at{" "}
-          <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with your name, phone number and payment ID, and we will cancel it for you.
+          <a href={`mailto:${SITE.policyEmail}`}>{SITE.policyEmail}</a> with your name, phone number and payment ID, and we will cancel it for you.
         </li>
         <li>
           Cancellation stops all future debits. If you cancel at least 24 hours before the next scheduled debit, that debit will not
@@ -56,7 +56,7 @@ export default function RefundPage() {
 
       <h2>4. How to request a refund</h2>
       <p>
-        Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> within <b>7 days</b> of the payment, with your name, phone number,
+        Write to <a href={`mailto:${SITE.policyEmail}`}>{SITE.policyEmail}</a> within <b>7 days</b> of the payment, with your name, phone number,
         donation amount, date, and the Razorpay payment ID (shown on the confirmation page and in the Razorpay email receipt).
       </p>
       <p>

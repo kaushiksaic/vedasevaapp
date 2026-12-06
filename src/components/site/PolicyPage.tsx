@@ -39,7 +39,7 @@ export default function PolicyPage(props: { eyebrow: string; title: string; intr
         </section>
       </main>
       <Footer
-        text={`© ${new Date().getFullYear()} ${SITE.trust} · ${SITE.city} · ${SITE.phone} · ${SITE.email}`}
+        text={`© ${new Date().getFullYear()} ${SITE.trust} · ${SITE.city} · ${SITE.phone} · ${SITE.policyEmail}`}
         links={[
           { href: "/", label: "Vedamātā home" },
           { href: "/seva-trust", label: "Seva Trust" },
@@ -54,7 +54,7 @@ export function ContactLine() {
   return (
     <>
       {SITE.trust}, {SITE.address || SITE.city} · Phone <a href={`tel:+91${SITE.phone}`}>+91 {SITE.phone}</a> · Email{" "}
-      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a href={`mailto:${SITE.policyEmail}`}>{SITE.policyEmail}</a>
     </>
   );
 }

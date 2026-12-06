@@ -31,7 +31,7 @@ export default function ContactPage() {
         </dd>
         <dt>Email</dt>
         <dd>
-          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <a href={`mailto:${SITE.policyEmail}`}>{SITE.policyEmail}</a>
         </dd>
       </dl>
 

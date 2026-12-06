@@ -5,6 +5,8 @@ export const SITE = {
   trust: "Vedamata Seva Trust",
   phone: "9716021144",
   email: "info@vedamata.in",
+  /* Contact email shown on the policy pages (Terms, Privacy, Refund, Shipping, Contact). */
+  policyEmail: "vedamataseva@gmail.com",
   city: "Secunderabad, Telangana",
   /* Full postal address of the Trust, shown on the Contact page and policies. Falls back to the city while empty. */
   address: "10/9A, 1st Floor, Janapriya Bungalow, Dowton Road, Macha Bolarum, Secunderabad – 500010, Telangana, India",
