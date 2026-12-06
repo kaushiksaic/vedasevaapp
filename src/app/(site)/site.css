@@ -349,3 +349,21 @@
   .seva .acts,.seva .docs,.seva .purp,.seva .fg,.seva .tr-grid{grid-template-columns:1fr}
   .seva form.card{padding:22px}
 }
+
+/* ---------- policy pages ---------- */
+.site footer .legal-links{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:.84rem}
+.site .legal{padding:56px 0 80px}
+.site .legal .wrap{max-width:780px}
+.site .legal h1{font-size:clamp(2.1rem,4.4vw,3rem);margin-bottom:6px}
+.site .legal .upd{color:var(--ink-2);font-size:.88rem;margin-bottom:26px}
+.site .legal .intro{font-size:1.08rem;color:var(--ink-2);margin-bottom:24px}
+.site .legal article h2{font-size:1.45rem;margin:34px 0 10px}
+.site .legal article p,.site .legal article li{line-height:1.7;color:var(--ink)}
+.site .legal article p+p{margin-top:12px}
+.site .legal article ul{padding-left:22px;display:grid;gap:6px;margin:10px 0}
+.site .legal article a{color:var(--forest);text-decoration:underline}
+.site .legal dl.contact{display:grid;grid-template-columns:max-content 1fr;gap:12px 24px;margin:18px 0;padding:24px 28px;border:1.5px solid var(--line);border-radius:18px;background:#fff}
+.site .legal dl.contact dt{font-weight:600;color:var(--ink-2)}
+.site .legal .others{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:.9rem}
+.site .legal .others a{color:var(--forest)}
+@media (max-width:560px){.site .legal dl.contact{grid-template-columns:1fr;gap:4px}.site .legal dl.contact dd{margin-bottom:10px}}
