@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { reconcilePending } from "@/lib/donations";
 import { razorpayConfigured, safeEqual } from "@/lib/razorpay";
+import { reconcileRecurring } from "@/lib/recurring";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -15,7 +16,8 @@ async function handle(req: NextRequest) {
     return NextResponse.json({ ok: false, message: "Razorpay keys are not configured" }, { status: 503 });
   }
   const summary = await reconcilePending();
-  return NextResponse.json({ ok: true, ...summary });
+  const subscriptions = await reconcileRecurring();
+  return NextResponse.json({ ok: true, ...summary, subscriptions });
 }
 
 export const GET = handle;

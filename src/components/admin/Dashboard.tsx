@@ -21,6 +21,26 @@ export type DashRow = {
   orderId: string | null;
   paymentId: string | null;
   failureReason: string | null;
+  monthly: boolean;
+  subscriptionId: string | null;
+};
+export type DashSub = {
+  id: string;
+  name: string;
+  city: string;
+  phone: string;
+  email: string;
+  purpose: string;
+  purposeNote: string | null;
+  amount: number;
+  status: string;
+  debits: number;
+  received: number;
+  mode: string | null;
+  subscriptionId: string | null;
+  nextCharge: string | null;
+  createdAt: string;
+  endedAt: string | null;
 };
 type Row = Omit<DashRow, "date"> & { date: Date };
 type Period = "7d" | "month" | "year";
@@ -335,11 +355,12 @@ function groupBy(rows: Row[], f: (r: Row) => string): HItem[] {
 }
 
 /* ---------- dashboard ---------- */
-export default function Dashboard({ rows }: { rows: DashRow[] }) {
+export default function Dashboard({ rows, subs }: { rows: DashRow[]; subs: DashSub[] }) {
   const [now, setNow] = useState<Date | null>(null);
   const [period, setPeriod] = useState<Period>("7d");
   const [purpose, setPurpose] = useState("all");
   const [mode, setMode] = useState("all");
+  const [kind, setKind] = useState("all");
   const [status, setStatus] = useState("all");
   const [q, setQ] = useState("");
   const [limit, setLimit] = useState(10);
@@ -373,7 +394,12 @@ export default function Dashboard({ rows }: { rows: DashRow[] }) {
   }
 
   const T = sod(now);
-  const scoped = DATA.filter((r) => (purpose === "all" || r.purpose === purpose) && (mode === "all" || r.mode === mode));
+  const scoped = DATA.filter(
+    (r) =>
+      (purpose === "all" || r.purpose === purpose) &&
+      (mode === "all" || r.mode === mode) &&
+      (kind === "all" || (kind === "monthly") === r.monthly),
+  );
   const rg = range(period, T);
   const okScoped = ok(scoped);
   const cur = within(okScoped, rg.cur);
@@ -487,6 +513,7 @@ export default function Dashboard({ rows }: { rows: DashRow[] }) {
   const reset = () => {
     setPurpose("all");
     setMode("all");
+    setKind("all");
     setLimit(10);
   };
 
@@ -496,11 +523,11 @@ export default function Dashboard({ rows }: { rows: DashRow[] }) {
       if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
       return `"${s.replace(/"/g, '""')}"`;
     };
-    const head = ["Reference", "Date", "Donor", "Date of birth", "Gothram", "City", "Phone", "Email", "Purpose", "Purpose note", "Mode", "Amount (INR)", "Status", "Razorpay order", "Razorpay payment", "Failure reason"];
+    const head = ["Reference", "Type", "Date", "Donor", "Date of birth", "Gothram", "City", "Phone", "Email", "Purpose", "Purpose note", "Mode", "Amount (INR)", "Status", "Razorpay order", "Razorpay payment", "Razorpay subscription", "Failure reason"];
     const lines = [head.map(cell).join(",")];
     tableRows.forEach((r) =>
       lines.push(
-        [r.id, r.date.toISOString(), r.name, r.dob, r.gothram, r.city, r.phone, r.email, r.purpose, r.purposeNote, r.mode, r.amount, r.status, r.orderId, r.paymentId, r.failureReason]
+        [r.id, r.monthly ? "Monthly" : "One-time", r.date.toISOString(), r.name, r.dob, r.gothram, r.city, r.phone, r.email, r.purpose, r.purposeNote, r.mode, r.amount, r.status, r.orderId, r.paymentId, r.subscriptionId, r.failureReason]
           .map(cell)
           .join(","),
       ),
@@ -514,7 +541,7 @@ export default function Dashboard({ rows }: { rows: DashRow[] }) {
   };
 
   const pill = { Success: ["ok", "✓"], Pending: ["pe", "◔"], Failed: ["fa", "✕"], Expired: ["ex", "–"] } as const;
-  const scopeParts = [purpose !== "all" && purpose, mode !== "all" && mode].filter(Boolean);
+  const scopeParts = [purpose !== "all" && purpose, mode !== "all" && mode, kind !== "all" && (kind === "monthly" ? "Monthly" : "One-time")].filter(Boolean);
 
   return (
     <TipCtx.Provider value={tipApi}>
@@ -576,8 +603,16 @@ export default function Dashboard({ rows }: { rows: DashRow[] }) {
               {modes.map((m) => <option key={m}>{m}</option>)}
             </select>
           </label>
+          <label>
+            Type
+            <select value={kind} onChange={(e) => { setKind(e.target.value); setLimit(10); }}>
+              <option value="all">One-time and monthly</option>
+              <option value="once">One-time</option>
+              <option value="monthly">Monthly auto-pay</option>
+            </select>
+          </label>
           <button className="rs" type="button" onClick={reset}>Reset filters</button>
-          <span className="sc">{scopeParts.length ? `Filtered: ${scopeParts.join(" · ")}` : "Showing all purposes and modes"}</span>
+          <span className="sc">{scopeParts.length ? `Filtered: ${scopeParts.join(" · ")}` : "Showing all purposes, modes and types"}</span>
         </div>
 
         <div className="grid">
@@ -701,7 +736,7 @@ export default function Dashboard({ rows }: { rows: DashRow[] }) {
                         <td>{r.gothram || "—"}</td>
                         <td>{r.purpose}{r.purposeNote ? <span className="id">{r.purposeNote}</span> : null}</td>
                         <td>{r.mode}</td>
-                        <td className="n">{rupee(r.amount)}</td>
+                        <td className="n">{rupee(r.amount)}{r.monthly ? <span className="id">Monthly</span> : null}</td>
                         <td><span className={`pill ${pc}`}>{pi} {r.status}</span></td>
                       </tr>,
                       isOpen ? (
@@ -714,6 +749,7 @@ export default function Dashboard({ rows }: { rows: DashRow[] }) {
                               <div><small>Started</small><span>{fDT(new Date(r.createdAt), T)}</span></div>
                               <div><small>Razorpay order</small><span>{r.orderId || "—"}</span></div>
                               <div><small>Razorpay payment</small><span>{r.paymentId || "—"}</span></div>
+                              {r.monthly && <div><small>Razorpay subscription</small><span>{r.subscriptionId || "—"}</span></div>}
                               <div><small>Failure reason</small><span>{r.failureReason || "—"}</span></div>
                             </div>
                           </td>
@@ -735,9 +771,110 @@ export default function Dashboard({ rows }: { rows: DashRow[] }) {
               </div>
             )}
           </section>
+
+          <MonthlyDonors subs={subs} T={T} />
         </div>
       </main>
       <Tip tip={tip} />
     </TipCtx.Provider>
+  );
+}
+
+/* ---------- monthly auto-pay donors ---------- */
+const SUB_STATUS: Record<string, { label: string; cls: "ok" | "pe" | "fa" | "ex"; icon: string; live: boolean }> = {
+  active: { label: "Active", cls: "ok", icon: "✓", live: true },
+  authenticated: { label: "Active", cls: "ok", icon: "✓", live: true },
+  pending: { label: "Retrying", cls: "pe", icon: "◔", live: true },
+  paused: { label: "Paused", cls: "pe", icon: "Ⅱ", live: true },
+  created: { label: "Awaiting approval", cls: "pe", icon: "◔", live: false },
+  halted: { label: "Halted", cls: "fa", icon: "✕", live: false },
+  failed: { label: "Failed", cls: "fa", icon: "✕", live: false },
+  cancelled: { label: "Cancelled", cls: "ex", icon: "–", live: false },
+  completed: { label: "Completed", cls: "ex", icon: "–", live: false },
+  expired: { label: "Not approved", cls: "ex", icon: "–", live: false },
+};
+const subStatus = (s: string) => SUB_STATUS[s] || { label: s, cls: "ex" as const, icon: "–", live: false };
+
+function MonthlyDonors({ subs, T }: { subs: DashSub[]; T: Date }) {
+  const [show, setShow] = useState<"live" | "all">("live");
+  const [open, setOpen] = useState<string | null>(null);
+  const [limit, setLimit] = useState(10);
+  const live = subs.filter((s) => subStatus(s.status).live);
+  const committed = live.filter((s) => s.status !== "paused").reduce((a, s) => a + s.amount, 0);
+  const list = show === "live" ? live : subs;
+
+  return (
+    <section className="card c12" aria-labelledby="tmd">
+      <div className="ch">
+        <div>
+          <h2 id="tmd">Monthly donors</h2>
+          <p>
+            {live.length.toLocaleString("en-IN")} active auto-pay mandates · {rupee(committed)} per month · donors cancel from their UPI app
+            or bank
+          </p>
+        </div>
+        <div className="tools">
+          <select aria-label="Show" value={show} onChange={(e) => { setShow(e.target.value as "live" | "all"); setLimit(10); }}>
+            <option value="live">Active and retrying</option>
+            <option value="all">All, including ended</option>
+          </select>
+        </div>
+      </div>
+      <div className="tw">
+        <table className="dt">
+          <thead>
+            <tr><th>Started</th><th>Donor</th><th>City</th><th>Purpose</th><th className="n">Per month</th><th className="n">Debits</th><th>Next debit</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            {list.slice(0, limit).map((s) => {
+              const st = subStatus(s.status);
+              const isOpen = open === s.id;
+              return [
+                <tr
+                  key={s.id}
+                  className={`row${isOpen ? " open" : ""}`}
+                  tabIndex={0}
+                  aria-expanded={isOpen}
+                  onClick={() => setOpen(isOpen ? null : s.id)}
+                  onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setOpen(isOpen ? null : s.id))}
+                >
+                  <td>{fDT(new Date(s.createdAt), T)}</td>
+                  <td>{s.name}<span className="id">{s.id}</span></td>
+                  <td>{s.city}</td>
+                  <td>{s.purpose}{s.purposeNote ? <span className="id">{s.purposeNote}</span> : null}</td>
+                  <td className="n">{rupee(s.amount)}</td>
+                  <td className="n">{s.debits}<span className="id">{rupee(s.received)} received</span></td>
+                  <td>{st.live && s.nextCharge ? fD.format(new Date(s.nextCharge)) : "—"}</td>
+                  <td><span className={`pill ${st.cls}`}>{st.icon} {st.label}</span></td>
+                </tr>,
+                isOpen ? (
+                  <tr key={s.id + "-d"} className="detail">
+                    <td colSpan={8}>
+                      <div className="kv">
+                        <div><small>Phone</small><span>{s.phone}</span></div>
+                        <div><small>Email</small><span>{s.email}</span></div>
+                        <div><small>Mode</small><span>{s.mode || "—"}</span></div>
+                        <div><small>Razorpay subscription</small><span>{s.subscriptionId || "—"}</span></div>
+                        <div><small>Ended</small><span>{s.endedAt ? fDT(new Date(s.endedAt), T) : "—"}</span></div>
+                      </div>
+                    </td>
+                  </tr>
+                ) : null,
+              ];
+            })}
+            {!list.length && (
+              <tr><td className="empty" colSpan={8}>{show === "live" ? "No active monthly donors yet." : "No monthly donations yet."}</td></tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+      {list.length > limit && (
+        <div className="more">
+          <button className="btn" type="button" onClick={() => setLimit(limit + 10)}>
+            Show more ({Math.min(10, list.length - limit)} of {list.length - limit} remaining)
+          </button>
+        </div>
+      )}
+    </section>
   );
 }

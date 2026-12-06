@@ -6,6 +6,7 @@ export type RzOrder = { id: string; amount: number; currency: string; receipt: s
 export type RzPayment = {
   id: string;
   order_id: string;
+  invoice_id?: string | null;
   amount: number;
   currency: string;
   status: "created" | "authorized" | "captured" | "refunded" | "failed";
@@ -64,6 +65,80 @@ export function capturePayment(paymentId: string, amount: number, currency: stri
   return rz<RzPayment>(`/payments/${encodeURIComponent(paymentId)}/capture`, { method: "POST", body: { amount, currency } });
 }
 
+/* ---------- Subscriptions (monthly auto-pay) ---------- */
+
+export type RzSubscriptionStatus =
+  | "created"
+  | "authenticated"
+  | "active"
+  | "pending"
+  | "halted"
+  | "paused"
+  | "cancelled"
+  | "completed"
+  | "expired";
+
+export type RzSubscription = {
+  id: string;
+  plan_id: string;
+  status: RzSubscriptionStatus;
+  total_count: number;
+  paid_count: number;
+  charge_at: number | null;
+  current_end: number | null;
+  ended_at: number | null;
+  payment_method?: string | null;
+  notes?: Record<string, string>;
+};
+
+export type RzInvoice = {
+  id: string;
+  subscription_id?: string | null;
+  payment_id: string | null;
+  status: string;
+  amount_paid?: number;
+  paid_at?: number | null;
+};
+
+export function keyMode(): "test" | "live" {
+  return razorpayKeyId().startsWith("rzp_live_") ? "live" : "test";
+}
+
+export function createMonthlyPlan(input: { amountPaise: number }) {
+  const rupees = (input.amountPaise / 100).toLocaleString("en-IN");
+  return rz<{ id: string }>("/plans", {
+    method: "POST",
+    body: {
+      period: "monthly",
+      interval: 1,
+      item: { name: `Monthly seva ₹${rupees}`, amount: input.amountPaise, currency: "INR" },
+    },
+  });
+}
+
+export function createSubscription(input: { planId: string; totalCount: number; expireBy: number; notes: Record<string, string> }) {
+  return rz<RzSubscription>("/subscriptions", {
+    method: "POST",
+    body: {
+      plan_id: input.planId,
+      total_count: input.totalCount,
+      quantity: 1,
+      customer_notify: 1,
+      expire_by: input.expireBy,
+      notes: input.notes,
+    },
+  });
+}
+
+export function fetchSubscription(subscriptionId: string) {
+  return rz<RzSubscription>(`/subscriptions/${encodeURIComponent(subscriptionId)}`);
+}
+
+export async function fetchSubscriptionInvoices(subscriptionId: string) {
+  const r = await rz<{ items: RzInvoice[] }>(`/invoices?subscription_id=${encodeURIComponent(subscriptionId)}&count=100`);
+  return r.items || [];
+}
+
 function hmacHex(secret: string, payload: string) {
   return crypto.createHmac("sha256", secret).update(payload).digest("hex");
 }
@@ -78,6 +153,13 @@ export function verifyCheckoutSignature(orderId: string, paymentId: string, sign
   const secret = process.env.RAZORPAY_KEY_SECRET;
   if (!secret) return false;
   return safeEqual(hmacHex(secret, `${orderId}|${paymentId}`), signature);
+}
+
+/* For subscriptions Razorpay signs "payment_id|subscription_id" (the reverse of the order flow). */
+export function verifySubscriptionSignature(subscriptionId: string, paymentId: string, signature: string) {
+  const secret = process.env.RAZORPAY_KEY_SECRET;
+  if (!secret) return false;
+  return safeEqual(hmacHex(secret, `${paymentId}|${subscriptionId}`), signature);
 }
 
 export function verifyWebhookSignature(rawBody: string, signature: string) {

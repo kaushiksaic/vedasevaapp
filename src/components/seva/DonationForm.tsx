@@ -5,6 +5,7 @@ import { MAX_AMOUNT_RUPEES, MIN_AMOUNT_RUPEES, PURPOSES, PURPOSE_LABELS } from "
 import { SITE, TRUST_DETAILS } from "@/lib/site";
 import { inr } from "./events";
 
+type Frequency = "once" | "monthly";
 type Field = "amountRupees" | "purpose" | "purposeNote" | "name" | "dob" | "city" | "phone" | "email" | "agree";
 type Errors = Partial<Record<Field, string>>;
 
@@ -14,7 +15,8 @@ type OrderResponse = {
   message?: string;
   errors?: Errors;
   keyId: string;
-  orderId: string;
+  orderId?: string;
+  subscriptionId?: string;
   amount: number;
   currency: string;
   name: string;
@@ -53,6 +55,7 @@ function loadCheckout() {
 const EMPTY = { name: "", dob: "", city: "", gothram: "", phone: "", email: "" };
 
 export default function DonationForm() {
+  const [freq, setFreq] = useState<Frequency>("once");
   const [amount, setAmount] = useState("");
   const [purpose, setPurpose] = useState("");
   const [purposeNote, setPurposeNote] = useState("");
@@ -74,6 +77,7 @@ export default function DonationForm() {
   }, []);
 
   const amt = Number(amount) || 0;
+  const monthly = freq === "monthly";
   const clear = (f: Field) => errors[f] && setErrors((e) => ({ ...e, [f]: undefined }));
   const setD = (k: keyof typeof EMPTY) => (e: React.ChangeEvent<HTMLInputElement>) => {
     setDonor((d) => ({ ...d, [k]: e.target.value }));
@@ -113,7 +117,7 @@ export default function DonationForm() {
     setBusy(true);
     loadCheckout().catch(() => {});
     try {
-      const res = await fetch("/api/donations/order", {
+      const res = await fetch(monthly ? "/api/donations/subscribe" : "/api/donations/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...donor, amount, purpose, purposeNote }),
@@ -133,12 +137,12 @@ export default function DonationForm() {
       if (!window.Razorpay) throw new Error("Razorpay unavailable");
       const rzp = new window.Razorpay({
         key: data.keyId,
-        amount: data.amount,
-        currency: data.currency,
+        ...(data.subscriptionId
+          ? { subscription_id: data.subscriptionId }
+          : { order_id: data.orderId, amount: data.amount, currency: data.currency }),
         name: data.name,
         description: data.description,
         image: SITE.logo,
-        order_id: data.orderId,
         prefill: data.prefill,
         notes: data.notes,
         theme: { color: "#1F4D3F" },
@@ -207,8 +211,24 @@ export default function DonationForm() {
 
         <div className="blk">
           <h3><span>2</span>Your offering</h3>
+          <div className="purp freq" role="radiogroup" aria-label="How often" style={{ marginBottom: 14 }}>
+            {(
+              [
+                ["once", "One-time", "Give once"],
+                ["monthly", "Monthly auto-pay", "Debited every month via UPI Autopay, card or bank mandate"],
+              ] as const
+            ).map(([v, label, desc]) => (
+              <label key={v}>
+                <input type="radio" name="freq" value={v} checked={freq === v} onChange={() => setFreq(v)} />
+                <div>
+                  <b>{label}</b>
+                  <small>{desc}</small>
+                </div>
+              </label>
+            ))}
+          </div>
           <div className={cls("amountRupees")}>
-            <label htmlFor="amt">Amount *</label>
+            <label htmlFor="amt">{monthly ? "Amount per month *" : "Amount *"}</label>
             <div className="rupee">
               <input
                 id="amt"
@@ -270,7 +290,15 @@ export default function DonationForm() {
                 }}
               />
               <span>
-                I agree to the Trust contacting me about this donation. <b style={{ color: "var(--kumkum)" }}>*</b>
+                I agree to the Trust contacting me about this donation.
+                {monthly && (
+                  <>
+                    {" "}
+                    I authorise a debit of {amt ? inr(amt) : "this amount"} every month until I cancel the mandate from my UPI app
+                    or bank.
+                  </>
+                )}{" "}
+                <b style={{ color: "var(--kumkum)" }}>*</b>
               </span>
             </label>
             {errors.agree && (
@@ -287,7 +315,15 @@ export default function DonationForm() {
           </div>
         )}
         <button className="btn sun lg" type="submit" disabled={busy}>
-          {busy ? "Opening secure payment…" : amt ? `Proceed to pay ${inr(amt)} securely →` : "Proceed to secure payment →"}
+          {busy
+            ? "Opening secure payment…"
+            : monthly
+              ? amt
+                ? `Set up ${inr(amt)} / month auto-pay →`
+                : "Set up monthly auto-pay →"
+              : amt
+                ? `Proceed to pay ${inr(amt)} securely →`
+                : "Proceed to secure payment →"}
         </button>
       </form>
 
@@ -295,12 +331,22 @@ export default function DonationForm() {
         <div className="sum rv">
           <div className="deva">सेवा</div>
           <p>Your seva</p>
-          <div className="big">{amt ? inr(amt) : "₹ —"}</div>
+          <div className="big">
+            {amt ? inr(amt) : "₹ —"}
+            {monthly && <small style={{ fontSize: "1.1rem", color: "#b9c6bb" }}> / month</small>}
+          </div>
           <p>{purposeLabel}</p>
           <hr />
           <ul>
             <li>Secure payment via Razorpay</li>
-            <li>UPI, cards, net banking and wallets</li>
+            {monthly ? (
+              <>
+                <li>Approve once; debited automatically every month</li>
+                <li>Cancel any time from your UPI app or bank</li>
+              </>
+            ) : (
+              <li>UPI, cards, net banking and wallets</li>
+            )}
             <li>Taught free of cost, always</li>
           </ul>
         </div>
