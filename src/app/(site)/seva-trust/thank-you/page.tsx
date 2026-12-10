@@ -95,9 +95,9 @@ export default async function ThankYouPage({ searchParams }: { searchParams: Pro
       )}
       <div className="cta">
         {d && d.status !== "paid" && d.status !== "created" ? (
-          <Link className="btn sun" href="/seva-trust#donate">Try again →</Link>
+          <Link className="btn sun" href="/#donate">Try again →</Link>
         ) : null}
-        <Link className="btn ghost" href="/">Back to Vedamātā</Link>
+        <Link className="btn ghost" href="/">Back to Seva Trust</Link>
       </div>
     </Shell>
   );
@@ -112,7 +112,7 @@ async function monthlyBody(publicId: string) {
         <h1>We could not find that monthly seva.</h1>
         <p className="lead">If money was debited from your account, please write to {SITE.email} and we will help.</p>
         <div className="cta">
-          <Link className="btn ghost" href="/">Back to Vedamātā</Link>
+          <Link className="btn ghost" href="/">Back to Seva Trust</Link>
         </div>
       </>
     );
@@ -188,8 +188,8 @@ async function monthlyBody(publicId: string) {
         </dl>
       </div>
       <div className="cta">
-        {failed ? <Link className="btn sun" href="/seva-trust#donate">Try again →</Link> : null}
-        <Link className="btn ghost" href="/">Back to Vedamātā</Link>
+        {failed ? <Link className="btn sun" href="/#donate">Try again →</Link> : null}
+        <Link className="btn ghost" href="/">Back to Seva Trust</Link>
       </div>
     </>
   );
@@ -201,11 +201,10 @@ function Shell({ children }: { children: React.ReactNode }) {
       <Header
         homeHref="/"
         title={SITE.trust}
-        subtitle={`Vedamātā · ${SITE.org}`}
+        subtitle={`An initiative of ${SITE.org}`}
         links={[
-          { href: "/", label: "← Vedamātā" },
-          { href: "/seva-trust", label: "Seva Trust" },
-          { href: "/seva-trust#donate", label: "Donate", className: "btn sun" },
+          { href: "/", label: "← Seva Trust" },
+          { href: "/#donate", label: "Donate", className: "btn sun" },
         ]}
       />
       <main>
@@ -213,7 +212,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           <div className="wrap result">{children}</div>
         </section>
       </main>
-      <Footer text={`© ${new Date().getFullYear()} ${SITE.trust} · ${SITE.email}`} links={[{ href: "/seva-trust", label: "Seva Trust" }]} />
+      <Footer text={`© ${new Date().getFullYear()} ${SITE.trust} · ${SITE.email}`} links={[{ href: "/", label: "Seva Trust" }]} />
     </div>
   );
 }

@@ -44,7 +44,7 @@ export default function TermsPage() {
           the source of funds.
         </li>
         <li>
-          Information about tax exemption (80G) will be published on the <Link href="/seva-trust">Seva Trust page</Link> once
+          Information about tax exemption (80G) will be published on the <Link href="/">Seva Trust page</Link> once
           available. Until then, donations should not be assumed to be tax-deductible.
         </li>
       </ul>

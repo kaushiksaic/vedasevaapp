@@ -3,7 +3,7 @@ export const SITE = {
   name: "Vedamātā",
   org: "Sri Shankara Vedabhyasa Samithi",
   trust: "Vedamata Seva Trust",
-  phone: "9716021144",
+  phone: "9650622344",
   email: "info@vedamata.in",
   /* Contact email shown on the policy pages (Terms, Privacy, Refund, Shipping, Contact). */
   policyEmail: "vedamataseva@gmail.com",
@@ -17,7 +17,7 @@ export const SITE = {
 
 /* Placeholders shown on the Seva Trust page until the Trust shares the real values. */
 export const TRUST_DETAILS = {
-  registrationNo: "",
+  registrationNo: "127/2026",
   pan: "",
   taxExemption: "",
   bank: { accountName: "", accountNo: "", ifsc: "", upi: "" },

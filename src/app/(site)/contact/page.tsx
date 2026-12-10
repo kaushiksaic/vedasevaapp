@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PolicyPage from "@/components/site/PolicyPage";
 import { SITE } from "@/lib/site";
 
@@ -43,7 +42,7 @@ export default function ContactPage() {
 
       <h2>Vedic classes</h2>
       <p>
-        To join a class, use the <Link href="/#contact">enquiry form on the home page</Link> or call us.
+        To ask about joining a class, please call or email us.
       </p>
     </PolicyPage>
   );

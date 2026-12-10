@@ -1,31 +1,27 @@
 import type { Metadata } from "next";
-import AboutTabs from "@/components/seva/AboutTabs";
 import DonationForm from "@/components/seva/DonationForm";
-import FundSplit from "@/components/seva/FundSplit";
 import MobileDonateBar from "@/components/seva/MobileDonateBar";
 import Footer from "@/components/site/Footer";
 import Header from "@/components/site/Header";
 import JsonLd from "@/components/site/JsonLd";
 import { SITE, TRUST_DETAILS } from "@/lib/site";
 
-const TITLE = "Vedamata Seva Trust | Support free Vedic education";
+const TITLE = "Vedamata Seva Trust | Veda Seva – Dharma Seva";
 const DESCRIPTION =
-  "Vedamata Seva Trust supports free Vedic education, Gou Seva, Dharma Prachara and the transmission of Vedam. Donate securely online.";
+  "Vedamata Seva Trust, an initiative of Sri Shankara Vedabhyasa Samithi, supports Veda Patashalas, Vedic students and scholars, and the propagation of Dharma. Donate securely online.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  alternates: { canonical: "/seva-trust" },
-  openGraph: { url: "/seva-trust", title: TITLE, description: DESCRIPTION },
+  alternates: { canonical: "/" },
+  openGraph: { url: "/", title: TITLE, description: DESCRIPTION },
 };
 
 const NAV = [
-  { href: "/", label: "← Vedamātā" },
   { href: "#about", label: "About" },
-  { href: "#activities", label: "Activities" },
-  { href: "#impact", label: "Impact" },
-  { href: "#trustees", label: "Trustees" },
+  { href: "#glory", label: "Vedic learning" },
   { href: "#faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
   { href: "#donate", label: "Donate", className: "btn sun" },
 ];
 
@@ -38,7 +34,10 @@ const FAQ: [string, string][] = [
     "Is the payment secure?",
     "Payment is completed on Razorpay’s secure checkout. This website never collects or stores your card, UPI or bank details.",
   ],
-  ["Which payment methods can I use?", "UPI, debit and credit cards, net banking and popular wallets, all through Razorpay."],
+  [
+    "Which payment methods can I use?",
+    "UPI, debit and credit cards, net banking and popular wallets, all through Razorpay. You can also choose a monthly auto-pay donation.",
+  ],
   [
     "Can I give to a seva that is not listed?",
     "Yes. Choose “Other Sevas” in the form and tell us which seva you would like your offering to support.",
@@ -51,7 +50,7 @@ const jsonLd = [
     "@context": "https://schema.org",
     "@type": "NGO",
     name: SITE.trust,
-    url: `${SITE.url}/seva-trust`,
+    url: SITE.url,
     logo: SITE.logo,
     email: SITE.email,
     telephone: `+91-${SITE.phone}`,
@@ -63,7 +62,7 @@ const jsonLd = [
       postalCode: "500010",
       addressCountry: "IN",
     },
-    parentOrganization: { "@type": "EducationalOrganization", name: SITE.org, url: SITE.url },
+    parentOrganization: { "@type": "EducationalOrganization", name: SITE.org },
     description: DESCRIPTION,
   },
   {
@@ -73,161 +72,169 @@ const jsonLd = [
   },
 ];
 
-const ph = (v: string, label = "[to be added]") => (v ? v : <span className="ph">{label}</span>);
-
 export default function SevaTrustPage() {
   return (
     <div className="seva">
       <JsonLd data={jsonLd} />
-      <Header homeHref="/" title={SITE.trust} subtitle={`Vedamātā · ${SITE.org}`} links={NAV} />
+      <Header homeHref="/" title={SITE.trust} subtitle={`An initiative of ${SITE.org}`} links={NAV} />
 
       <main>
         <section className="hero" id="top">
           <div className="wrap hero-copy">
-            <div className="sk" lang="sa">ॐ सह नाववतु सह नौ भुनक्तु</div>
-            <div className="tr">May we be protected together. May we be nourished together.</div>
+            <div className="sk" lang="sa">धर्मो विश्वस्य जगतः प्रतिष्ठा।</div>
+            <div className="tr">“Dharma is the foundation and sustaining principle of the entire universe.”</div>
             <h1>
-              Your seva keeps the Veda <em>free</em> to learn and alive to teach.
+              Vedamata Seva Trust: <em>Veda Seva</em>, Dharma Seva.
             </h1>
             <p className="lead">
-              Vedamata Seva Trust supports the free teaching of Vedam, the practice of the Nitya Karmas and the teachers and
-              students who carry the tradition forward.
+              An initiative by {SITE.org} (established in 2018), to support Veda Patashalas, students and scholars of the Vedas, and the
+              propagation of Dharma.
             </p>
+            <p className="reg">Reg. No. {TRUST_DETAILS.registrationNo}</p>
             <div className="cta">
-              <a className="btn sun" href="#donate">Donate now →</a>
-              <a className="btn ghost" href="#about">About the Trust</a>
+              <a className="btn sun" href="#donate">Contribute now →</a>
+              <a className="btn ghost" href="#about">Our vision and purpose</a>
             </div>
           </div>
         </section>
 
         <section id="about" style={{ paddingTop: 30 }}>
           <div className="wrap about">
-            <div className="rv">
-              <div className="eyebrow">About the Trust</div>
-              <h2>A seva built on a simple promise.</h2>
-              <p className="lead" style={{ marginTop: 14 }}>
-                Since 2018, Sri Shankara Vedabhyasa Samithi has taught Vedam without charging a fee, growing from five Shiksharthis to
-                150+ students across the world. The Trust exists so that promise can last.
+            <div className="rv prose">
+              <div className="eyebrow">Our vision and purpose</div>
+              <h2>The Vedas are the very source and foundation of Dharma.</h2>
+              <p>
+                With the noble objective of introducing the Vedas into every household and encouraging members of the Dvija community,
+                while engaged in worldly life, to undertake at least a basic level of Vedic learning, {SITE.org} has been conducting both
+                in-person and online classes for over eight years, with the blessings of Jagadgurus and revered Acharyas. Through these
+                initiatives, more than 400 students have been taught the Vedas with proper chanting and intonation (Swara).
               </p>
-              <AboutTabs />
+              <p>
+                Alongside Vedic education, {SITE.org} has also been working towards creating awareness, understanding and devotion
+                towards the observance of Dharma, including Nitya Karmas (daily obligatory rituals), Samskaras (sacraments) and
+                traditional customs and practices.
+              </p>
+              <p>
+                <b>
+                  With the blessings of our Acharyas and the dedicated efforts of our students, we are happy to announce the
+                  establishment of Vedamata Seva Trust as the next step in our endeavour to serve the cause of Veda Seva and Dharma Seva.
+                </b>
+              </p>
+              <p>
+                In its initial phase, the Trust intends to extend whatever financial assistance is possible to Veda Patashalas (Vedic
+                schools), students and scholars who are in need of financial support. It also seeks to further strengthen and promote
+                the propagation of Dharma. Although this noble initiative has begun with a small group of committed individuals, we
+                sincerely aspire to see it grow into a significant movement through the collective support and participation of
+                like-minded people.
+              </p>
             </div>
             <div className="leaf rv" style={{ padding: "30px 60px" }}>
               <h3>Trust at a glance</h3>
               <dl className="glance">
                 <dt>Name</dt><dd>{SITE.trust}</dd>
-                <dt>Associated with</dt><dd>{SITE.org}</dd>
-                <dt>Founder</dt><dd>Sri Sriram Sharma Kovvali</dd>
+                <dt>Reg. No.</dt><dd>{TRUST_DETAILS.registrationNo}</dd>
+                <dt>An initiative by</dt><dd>{SITE.org} (est. 2018)</dd>
                 <dt>Registered office</dt><dd>{SITE.address}</dd>
-                <dt>Registration no.</dt><dd>{ph(TRUST_DETAILS.registrationNo)}</dd>
-                <dt>PAN</dt><dd>{ph(TRUST_DETAILS.pan)}</dd>
-                <dt>80G / 12A</dt><dd>{ph(TRUST_DETAILS.taxExemption, "[if applicable]")}</dd>
-                <dt>Phone</dt><dd>{SITE.phone}</dd>
-                <dt>Email</dt><dd>{SITE.email}</dd>
+                {TRUST_DETAILS.pan && (
+                  <>
+                    <dt>PAN</dt><dd>{TRUST_DETAILS.pan}</dd>
+                  </>
+                )}
+                {TRUST_DETAILS.taxExemption && (
+                  <>
+                    <dt>80G / 12A</dt><dd>{TRUST_DETAILS.taxExemption}</dd>
+                  </>
+                )}
+                <dt>Phone</dt><dd><a href={`tel:+91${SITE.phone}`}>{SITE.phone}</a></dd>
+                <dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
               </dl>
             </div>
           </div>
         </section>
 
-        <section id="activities" style={{ paddingTop: 20 }}>
+        <section id="glory" className="slokas">
           <div className="wrap">
-            <div className="eyebrow rv">What the Trust does</div>
-            <h2 className="rv" style={{ maxWidth: "20ch" }}>Six ways your seva reaches the classroom.</h2>
-            <div className="acts">
-              <article className="act rv">
-                <div className="n">१</div>
-                <h3>Free online Vedabhyasa</h3>
-                <p>Structured classes through three levels, open to Shiksharthis across the world.</p>
-                <span className="tag">Veda Seva</span>
+            <div className="eyebrow rv">Why it matters</div>
+            <div className="sl-grid">
+              <article className="sloka rv">
+                <h2>The Glory of Vedic Learning</h2>
+                <p className="dv" lang="sa">
+                  वेदः शिवः शिवो वेदो वेदाध्यायी सदाशिवः ।<br />
+                  तस्मात् सर्वप्रयत्नेन वेदाध्यायिनमर्चयेत् ॥
+                </p>
+                <p className="tl">
+                  Vedaḥ Śivaḥ Śivo Vedo Vedādhyāyī Sadāśivaḥ |<br />
+                  Tasmāt Sarvaprayatnena Vedādhyāyinam Arcayet ||
+                </p>
+                <p className="en">
+                  “The Veda is Shiva, and Shiva is the Veda. One who studies the Vedas is verily the embodiment of Sadashiva. Therefore,
+                  one should, with every possible effort, honour and revere those who study the Vedas.”
+                </p>
+                <p>
+                  The Vedas themselves are the embodiment of Lord Shiva, and Lord Shiva is the embodiment of the Vedas. A person engaged
+                  in Vedic learning is considered to embody Sadashiva Himself.
+                </p>
+                <p>
+                  <b>Therefore, it is our Dharma to extend whatever support we can to those who study and teach the Vedas.</b>
+                </p>
               </article>
-              <article className="act rv">
-                <div className="n">२</div>
-                <h3>Weekend classes in Delhi</h3>
-                <p>In-person study at the Kanchi Kamakoti Cultural Centre, begun on 29 July 2023.</p>
-                <span className="tag">Veda Seva</span>
+              <article className="sloka rv">
+                <h2>The Sacred Merit of Supporting Vedic Scholars</h2>
+                <p className="dv" lang="sa">
+                  कुक्षौ तिष्ठति यस्यान्नं वेदाभ्यासेन जीर्यते ।<br />
+                  कुलं तारयते तेषां दशपूर्वान्दशापरान् ॥
+                </p>
+                <p className="tl">
+                  Kukṣau tiṣṭhati yasyānnaṃ vedābhyāsena jīryate ।<br />
+                  Kulaṃ tārayate teṣāṃ daśapūrvān daśāparān ॥
+                </p>
+                <p className="en">
+                  “The family lineage of the person who offers food to a Vedic scholar, which is consumed and digested while the scholar
+                  continues his Vedic studies, is uplifted. The merit of such an offering is said to benefit ten generations of ancestors
+                  and ten generations of descendants.”
+                </p>
+                <p>
+                  This Sloka highlights the immense spiritual merit associated with supporting those who dedicate their lives to Vedic
+                  learning. Providing food and sustenance to Vedic scholars is considered a sacred act of service, whose spiritual
+                  benefit extends across generations.
+                </p>
               </article>
-              <article className="act rv">
-                <div className="n">३</div>
-                <h3>Nitya Karma awareness</h3>
-                <p>Inspiring Dvijas to take up Sandhyavandanam, Brahmayajnam and daily Swadhyaya at home.</p>
-                <span className="tag">Dharma Prachara</span>
-              </article>
-              <article className="act rv">
-                <div className="n">४</div>
-                <h3>Guru dakshina &amp; teachers</h3>
-                <p>Honouring the teachers who give their time and sustaining their work.</p>
-                <span className="tag">Veda Seva</span>
-              </article>
-              <article className="act rv">
-                <div className="n">५</div>
-                <h3>Gatherings &amp; recitations</h3>
-                <p>Vedic recitation events and festivals that bring students and families together.</p>
-                <span className="tag">Dharma Prachara</span>
-              </article>
-              <article className="act rv">
-                <div className="n">६</div>
-                <h3>Gou Seva</h3>
-                <p>Care, feeding and protection of cows, in keeping with the tradition. <span className="ph">[edit]</span></p>
-                <span className="tag">Gou Seva</span>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section className="impact" id="impact">
-          <div className="wrap imp-grid">
-            <div className="rv">
-              <div className="eyebrow">Impact</div>
-              <h2>Growing, one Shiksharthi at a time.</h2>
-              <div className="nums">
-                <div><b>2018</b><span>Year inaugurated</span></div>
-                <div><b data-count="150">150</b><span>+ Shiksharthis</span></div>
-                <div><b data-count="3">3</b><span>Levels of study</span></div>
-                <div><b>Free</b><span>Of cost, always</span></div>
-              </div>
-            </div>
-            <div className="use rv">
-              <h3>Where your seva goes</h3>
-              <div className="sub">Illustrative split. Replace with the Trust’s actual figures.</div>
-              <FundSplit />
-            </div>
-          </div>
-        </section>
-
-        <section id="trustees">
-          <div className="wrap">
-            <div className="eyebrow rv">Governance</div>
-            <h2 className="rv">The people and papers behind the Trust.</h2>
-            <div className="tr-grid">
-              <div className="tcard rv">
-                <div className="av">ॐ</div>
-                <h3>Sri Sriram Sharma Kovvali</h3>
-                <small>Founder</small>
-              </div>
-              {TRUST_DETAILS.trustees.map((name, i) => (
-                <div className="tcard rv" key={i}>
-                  <div className="av">श्री</div>
-                  <h3>{ph(name, "[Trustee name]")}</h3>
-                  <small>Trustee</small>
-                </div>
-              ))}
-            </div>
-            <div className="docs rv">
-              <span className="doc">Trust deed &amp; registration <span>↓</span></span>
-              <span className="doc">80G / 12A certificates <span>↓</span></span>
-              <span className="doc">Annual report <span>↓</span></span>
             </div>
           </div>
         </section>
 
         <section className="donate" id="donate">
           <div className="wrap">
-            <div className="eyebrow rv">Donate</div>
-            <h2 className="rv" style={{ maxWidth: "18ch" }}>Offer your seva.</h2>
+            <div className="eyebrow rv">Contribute</div>
+            <h2 className="rv" style={{ maxWidth: "22ch" }}>Join us in this noble endeavour.</h2>
             <p className="lead rv" style={{ marginTop: 12 }}>
-              Fill in a few details, then complete the payment on Razorpay’s secure checkout. We never ask for card details on this
-              page.
+              As we take this initiative forward, we sincerely request those who are in a position to support us to contribute, and
+              to share this initiative with family members, relatives and friends who are committed to such noble causes. We
+              wholeheartedly invite you to become a part of the Vedamata Seva initiative and contribute to the preservation and
+              propagation of our Vedic heritage.
+            </p>
+            <p className="lead rv" style={{ marginTop: 10 }}>
+              Payments are completed on Razorpay’s secure checkout. We never ask for card details on this page.
             </p>
             <DonationForm />
+          </div>
+        </section>
+
+        <section className="closing">
+          <div className="wrap rv">
+            <p className="dv" lang="sa">वेदो रक्षतु रक्षितः ।</p>
+            <p className="tl">Vedo Rakṣatu Rakṣitaḥ.</p>
+            <p className="en">“May the Vedas protect those who protect them.”</p>
+            <p>
+              Let us join hands to preserve, practise and propagate our timeless Vedic heritage for the benefit of future generations.
+            </p>
+            <p className="sign">
+              With respectful salutations,
+              <br />
+              <b>{SITE.org}</b>
+              <br />
+              {SITE.trust}
+            </p>
           </div>
         </section>
 
@@ -235,7 +242,7 @@ export default function SevaTrustPage() {
           <div className="wrap">
             <div style={{ textAlign: "center" }}>
               <div className="eyebrow rv">Questions</div>
-              <h2 className="rv">Before you donate.</h2>
+              <h2 className="rv">Before you contribute.</h2>
             </div>
             <div className="faq rv">
               {FAQ.map(([q, a], i) => (
@@ -252,7 +259,6 @@ export default function SevaTrustPage() {
       <Footer
         text={`© ${new Date().getFullYear()} ${SITE.trust} · ${SITE.city} · ${SITE.phone} · ${SITE.email}`}
         links={[
-          { href: "/", label: "Vedamātā home" },
           { href: "#about", label: "About" },
           { href: "#donate", label: "Donate" },
         ]}

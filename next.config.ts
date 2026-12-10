@@ -10,6 +10,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ["pg"],
+  /* For now vedamata.in shows only the Seva Trust page; the home page is hidden. */
+  async rewrites() {
+    return { beforeFiles: [{ source: "/", destination: "/seva-trust" }], afterFiles: [], fallback: [] };
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

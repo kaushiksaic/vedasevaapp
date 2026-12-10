@@ -12,12 +12,11 @@ export default function PolicyPage(props: { eyebrow: string; title: string; intr
       <Header
         homeHref="/"
         title={SITE.trust}
-        subtitle={`Vedamātā · ${SITE.org}`}
+        subtitle={`An initiative of ${SITE.org}`}
         links={[
-          { href: "/", label: "← Vedamātā" },
-          { href: "/seva-trust", label: "Seva Trust" },
+          { href: "/", label: "← Seva Trust" },
           { href: "/contact", label: "Contact" },
-          { href: "/seva-trust#donate", label: "Donate", className: "btn sun" },
+          { href: "/#donate", label: "Donate", className: "btn sun" },
         ]}
       />
       <main>
@@ -41,8 +40,8 @@ export default function PolicyPage(props: { eyebrow: string; title: string; intr
       <Footer
         text={`© ${new Date().getFullYear()} ${SITE.trust} · ${SITE.city} · ${SITE.phone} · ${SITE.policyEmail}`}
         links={[
-          { href: "/", label: "Vedamātā home" },
-          { href: "/seva-trust", label: "Seva Trust" },
+          { href: "/", label: "Seva Trust" },
+          { href: "/#donate", label: "Donate" },
         ]}
       />
     </div>
