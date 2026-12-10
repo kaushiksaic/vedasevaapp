@@ -32,7 +32,7 @@
 .adm .btn:hover{background:var(--forest);color:#fff}
 .adm .banner{margin-bottom:18px;padding:10px 14px;border-radius:12px;background:#fff6e0;border:1px solid rgba(224,147,43,.5);font-size:.86rem;color:#6b4710}
 
-.adm .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.adm .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
 .adm .tile{text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;cursor:pointer;transition:.2s;position:relative}
 .adm .tile:hover{border-color:var(--forest)}
 .adm .tile .lab{font-size:.82rem;color:var(--ink-2);display:flex;justify-content:space-between;align-items:center}
@@ -48,8 +48,8 @@
 
 .adm .filters{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
 .adm .filters label{font-size:.78rem;font-weight:600;color:var(--ink-2);letter-spacing:.04em;display:flex;align-items:center;gap:8px}
-.adm select,.adm input[type=search]{font:inherit;font-size:.9rem;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-.adm select:focus,.adm input[type=search]:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(31,77,63,.14)}
+.adm select,.adm input[type=search],.adm input[type=date]{font:inherit;font-size:.9rem;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.adm select:focus,.adm input[type=search]:focus,.adm input[type=date]:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(31,77,63,.14)}
 .adm .filters .rs{background:none;border:0;color:var(--forest);font:600 .85rem var(--sans);cursor:pointer;text-decoration:underline}
 .adm .filters .sc{margin-left:auto;font-size:.85rem;color:var(--ink-2)}
 
@@ -196,3 +196,13 @@
   .alog .leafcard,.alog .side h2,.alog .side .sub,.alog .side .foot{display:none}
   .alog .side::after{font-size:12rem;bottom:-70px}
 }
+
+/* donations table filters and exports */
+.adm .exports{display:flex;gap:10px;flex-wrap:wrap}
+.adm .btn.fill{background:var(--forest);color:#fff}
+.adm .btn.fill:hover{background:var(--forest-d,#163a2f);border-color:var(--forest-d,#163a2f)}
+.adm .tools.tf{margin:4px 0 16px}
+.adm .tools.tf input[type=search]{flex:1 1 260px;min-width:200px}
+.adm .tools.tf label{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;color:var(--ink-2);letter-spacing:.04em}
+.adm .tools .rs{background:none;border:0;color:var(--forest);font:600 .85rem var(--sans);cursor:pointer;text-decoration:underline}
+@media (min-width:901px) and (max-width:1100px){.adm .tiles{grid-template-columns:1fr 1fr}}

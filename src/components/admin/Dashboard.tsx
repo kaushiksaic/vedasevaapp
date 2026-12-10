@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { PURPOSES } from "@/lib/purposes";
+import { buildXlsx } from "./xlsx";
 
 export type DashRow = {
   id: string;
@@ -43,7 +44,7 @@ export type DashSub = {
   endedAt: string | null;
 };
 type Row = Omit<DashRow, "date"> & { date: Date };
-type Period = "7d" | "month" | "year";
+type Period = "all" | "7d" | "month" | "year";
 type TipRow = { c: string; v: string; n: string };
 
 const C = { s1: "#1c8a63", s2: "#e0932b", muted: "#6B7569", grid: "#E7E3CF", axis: "#C9C4A9" };
@@ -66,6 +67,12 @@ const fD = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short" });
 const fDW = new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short" });
 const fM = new Intl.DateTimeFormat("en-IN", { month: "short" });
 const fMY = new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric" });
+const fMYs = new Intl.DateTimeFormat("en-IN", { month: "short", year: "2-digit" });
+const fStamp = (d: Date) => {
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+};
+const cityName = (c: string) => c.trim().replace(/\s+/g, " ").toLowerCase().replace(/\b\w/g, (x) => x.toUpperCase());
 const fT = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", hour12: true });
 const fDOB = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 function fDT(d: Date, T: Date) {
@@ -76,12 +83,14 @@ function fDT(d: Date, T: Date) {
 }
 
 const PERIODS: Record<Period, { name: string; cmp: string }> = {
+  all: { name: "All time", cmp: "" },
   "7d": { name: "Last 7 days", cmp: "previous 7 days" },
   month: { name: "This month", cmp: "same days last month" },
   year: { name: "This year", cmp: "same period last year" },
 };
 function range(p: Period, T: Date) {
   const tm = addDays(T, 1);
+  if (p === "all") return { cur: [new Date(2000, 0, 1), tm], prev: [tm, tm] };
   const y = T.getFullYear();
   const m = T.getMonth();
   if (p === "7d") return { cur: [addDays(T, -6), tm], prev: [addDays(T, -13), addDays(T, -6)] };
@@ -357,12 +366,15 @@ function groupBy(rows: Row[], f: (r: Row) => string): HItem[] {
 /* ---------- dashboard ---------- */
 export default function Dashboard({ rows, subs }: { rows: DashRow[]; subs: DashSub[] }) {
   const [now, setNow] = useState<Date | null>(null);
-  const [period, setPeriod] = useState<Period>("7d");
+  const [period, setPeriod] = useState<Period>("all");
   const [purpose, setPurpose] = useState("all");
   const [mode, setMode] = useState("all");
   const [kind, setKind] = useState("all");
   const [status, setStatus] = useState("all");
   const [q, setQ] = useState("");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [city, setCity] = useState("all");
   const [limit, setLimit] = useState(10);
   const [view, setView] = useState<"chart" | "table">("chart");
   const [open, setOpen] = useState<string | null>(null);
@@ -384,6 +396,7 @@ export default function Dashboard({ rows, subs }: { rows: DashRow[]; subs: DashS
     [rows],
   );
   const modes = useMemo(() => [...new Set(DATA.map((r) => r.mode))].sort(), [DATA]);
+  const cities = useMemo(() => [...new Set(DATA.map((r) => cityName(r.city)))].sort(), [DATA]);
 
   if (!now) {
     return (
@@ -445,6 +458,19 @@ export default function Dashboard({ rows, subs }: { rows: DashRow[]; subs: DashS
         prevTitle: j <= pdim ? fD.format(new Date(y, m - 1, j)) : "",
       });
     }
+  } else if (period === "all") {
+    const first = okScoped.length ? okScoped[okScoped.length - 1].date : T;
+    const am: Record<string, { a: number; n: number }> = {};
+    okScoped.forEach((r) => {
+      const k = `${r.date.getFullYear()}-${r.date.getMonth()}`;
+      am[k] = am[k] || { a: 0, n: 0 };
+      am[k].a += r.amount;
+      am[k].n++;
+    });
+    for (let d = new Date(first.getFullYear(), first.getMonth(), 1); d <= T; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
+      const c = am[`${d.getFullYear()}-${d.getMonth()}`] || { a: 0, n: 0 };
+      bk.push({ label: fMYs.format(d), title: fMY.format(d), v: c.a, n: c.n, p: null, pn: 0, prevTitle: "" });
+    }
   } else {
     const yy = T.getFullYear();
     const mm: Record<number, { a: number; n: number }> = {};
@@ -474,7 +500,8 @@ export default function Dashboard({ rows, subs }: { rows: DashRow[]; subs: DashS
       ...(d.p != null ? [{ c: C.muted, v: rupee(d.p), n: `${d.prevTitle || "Comparison"} · ${d.pn} donations` }] : []),
     ],
   }));
-  const sub = { "7d": `${fD.format(addDays(T, -6))} – ${fD.format(T)}`, month: fMY.format(T), year: String(T.getFullYear()) }[period];
+  const firstDate = okScoped.length ? okScoped[okScoped.length - 1].date : T;
+  const sub = { all: `${fMY.format(firstDate)} – ${fMY.format(T)}`, "7d": `${fD.format(addDays(T, -6))} – ${fD.format(T)}`, month: fMY.format(T), year: String(T.getFullYear()) }[period];
 
   /* gift size */
   const bands: [string, number, number][] = [
@@ -498,17 +525,34 @@ export default function Dashboard({ rows, subs }: { rows: DashRow[]; subs: DashS
 
   /* table */
   const ql = q.trim().toLowerCase();
-  const tableRows = allCur.filter(
+  const fromD = from ? new Date(from + "T00:00:00") : null;
+  const toD = to ? addDays(new Date(to + "T00:00:00"), 1) : null;
+  const tableFiltered = Boolean(q.trim() || from || to || city !== "all" || status !== "all");
+  const tableRows = scoped.filter(
     (r) =>
+      (!fromD || r.date >= fromD) &&
+      (!toD || r.date < toD) &&
+      (city === "all" || cityName(r.city) === city) &&
       (status === "all" || r.status === status) &&
       (!ql ||
         r.name.toLowerCase().includes(ql) ||
         r.id.toLowerCase().includes(ql) ||
         r.city.toLowerCase().includes(ql) ||
         r.phone.includes(ql) ||
-        r.email.includes(ql) ||
+        r.email.toLowerCase().includes(ql) ||
+        (r.gothram || "").toLowerCase().includes(ql) ||
         (r.paymentId || "").toLowerCase().includes(ql)),
   );
+  const tableTotal = sum(ok(tableRows));
+  const clearTable = () => {
+    setQ("");
+    setFrom("");
+    setTo("");
+    setCity("all");
+    setStatus("all");
+    setLimit(10);
+  };
+  const fileStem = `seva-donations-${from || "start"}-to-${to || key(T).replace(/-/g, "")}`;
 
   const reset = () => {
     setPurpose("all");
@@ -517,27 +561,32 @@ export default function Dashboard({ rows, subs }: { rows: DashRow[]; subs: DashS
     setLimit(10);
   };
 
+  const EXPORT_HEAD = ["Reference", "Type", "Date", "Donor", "Date of birth", "Gothram", "City", "Phone", "Email", "Purpose", "Purpose note", "Mode", "Amount (INR)", "Status", "Razorpay order", "Razorpay payment", "Razorpay subscription", "Failure reason"];
+  const exportRows = () =>
+    tableRows.map((r) => [r.id, r.monthly ? "Monthly" : "One-time", fStamp(r.date), r.name, r.dob, r.gothram, r.city, r.phone, r.email, r.purpose, r.purposeNote, r.mode, r.amount, r.status, r.orderId, r.paymentId, r.subscriptionId, r.failureReason]);
+  const download = (blob: Blob, name: string) => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  const exportXlsx = () =>
+    download(
+      buildXlsx("Donations", EXPORT_HEAD, exportRows(), [12, 10, 17, 24, 13, 14, 16, 15, 28, 20, 20, 13, 13, 10, 22, 22, 22, 28]),
+      `${fileStem}.xlsx`,
+    );
+
   const exportCsv = () => {
     const cell = (v: unknown) => {
       let s = v == null ? "" : String(v);
       if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
       return `"${s.replace(/"/g, '""')}"`;
     };
-    const head = ["Reference", "Type", "Date", "Donor", "Date of birth", "Gothram", "City", "Phone", "Email", "Purpose", "Purpose note", "Mode", "Amount (INR)", "Status", "Razorpay order", "Razorpay payment", "Razorpay subscription", "Failure reason"];
-    const lines = [head.map(cell).join(",")];
-    tableRows.forEach((r) =>
-      lines.push(
-        [r.id, r.monthly ? "Monthly" : "One-time", r.date.toISOString(), r.name, r.dob, r.gothram, r.city, r.phone, r.email, r.purpose, r.purposeNote, r.mode, r.amount, r.status, r.orderId, r.paymentId, r.subscriptionId, r.failureReason]
-          .map(cell)
-          .join(","),
-      ),
-    );
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
-    a.download = `seva-donations-${period}-${key(T).replace(/-/g, "")}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    const lines = [EXPORT_HEAD.map(cell).join(","), ...exportRows().map((r) => r.map(cell).join(","))];
+    download(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }), `${fileStem}.csv`);
   };
 
   const pill = { Success: ["ok", "✓"], Pending: ["pe", "◔"], Failed: ["fa", "✕"], Expired: ["ex", "–"] } as const;
@@ -551,7 +600,10 @@ export default function Dashboard({ rows, subs }: { rows: DashRow[]; subs: DashS
             <h1>Donations overview</h1>
             <p>Vedamata Seva Trust · internal view · As of {fD.format(now)}, {fT.format(now)}</p>
           </div>
-          <button className="btn" type="button" onClick={exportCsv}>↓ Export CSV</button>
+          <div className="exports">
+            <button className="btn fill" type="button" onClick={exportXlsx} title="Downloads the rows in the Donations table below">↓ Download Excel</button>
+            <button className="btn" type="button" onClick={exportCsv}>↓ CSV</button>
+          </div>
         </div>
         {!DATA.length && (
           <div className="banner">
@@ -580,8 +632,14 @@ export default function Dashboard({ rows, subs }: { rows: DashRow[]; subs: DashS
                 <div className="val">{rupee(sum(c))}</div>
                 <div className="meta">
                   <span>{c.length.toLocaleString("en-IN")} donations</span>
-                  <Delta c={sum(c)} p={sum(pr)} cmp={PERIODS[p].cmp} />
-                  <span style={{ opacity: 0.85 }}>vs {PERIODS[p].cmp}</span>
+                  {p === "all" ? (
+                    <span style={{ opacity: 0.85 }}>since the first donation</span>
+                  ) : (
+                    <>
+                      <Delta c={sum(c)} p={sum(pr)} cmp={PERIODS[p].cmp} />
+                      <span style={{ opacity: 0.85 }}>vs {PERIODS[p].cmp}</span>
+                    </>
+                  )}
                 </div>
               </button>
             );
@@ -625,7 +683,7 @@ export default function Dashboard({ rows, subs }: { rows: DashRow[]; subs: DashS
               <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
                 <div className="legend">
                   <span><i style={{ background: C.s1 }} />This period</span>
-                  <span><i className="ln" style={{ background: C.muted }} />Comparison: {PERIODS[period].cmp}</span>
+                  {period !== "all" && <span><i className="ln" style={{ background: C.muted }} />Comparison: {PERIODS[period].cmp}</span>}
                 </div>
                 <div className="view" role="group" aria-label="View">
                   <button type="button" aria-pressed={view === "chart"} onClick={() => setView("chart")}>Chart</button>
@@ -640,7 +698,7 @@ export default function Dashboard({ rows, subs }: { rows: DashRow[]; subs: DashS
                 prev
                 axis={rc}
                 peakFmt={rc}
-                labW={period === "month" ? 26 : period === "7d" ? 68 : 40}
+                labW={period === "month" ? 26 : period === "7d" ? 68 : period === "all" ? 52 : 40}
                 aria={`Column chart of donations received, ${PERIODS[period].name}`}
               />
             ) : (
@@ -698,11 +756,27 @@ export default function Dashboard({ rows, subs }: { rows: DashRow[]; subs: DashS
           <section className="card c12" aria-labelledby="tr">
             <div className="ch">
               <div>
-                <h2 id="tr">Recent donations</h2>
-                <p>{tableRows.length.toLocaleString("en-IN")} donations in {PERIODS[period].name.toLowerCase()}, newest first · click a row for details</p>
+                <h2 id="tr">Donations</h2>
+                <p>
+                  {tableRows.length.toLocaleString("en-IN")} donations {tableFiltered ? "matching the filters" : "since the start"} · {rupee(tableTotal)} received ·
+                  newest first · click a row for details
+                </p>
               </div>
-              <div className="tools">
-                <input type="search" placeholder="Search name, city, phone or ID" aria-label="Search donations" value={q} onChange={(e) => { setQ(e.target.value); setLimit(10); }} />
+            </div>
+            <div className="tools tf">
+                <input type="search" placeholder="Search name, phone, email, gothram or ID" aria-label="Search donations" value={q} onChange={(e) => { setQ(e.target.value); setLimit(10); }} />
+                <label>
+                  From
+                  <input type="date" value={from} max={to || undefined} onChange={(e) => { setFrom(e.target.value); setLimit(10); }} />
+                </label>
+                <label>
+                  To
+                  <input type="date" value={to} min={from || undefined} onChange={(e) => { setTo(e.target.value); setLimit(10); }} />
+                </label>
+                <select aria-label="City" value={city} onChange={(e) => { setCity(e.target.value); setLimit(10); }}>
+                  <option value="all">All cities</option>
+                  {cities.map((c) => <option key={c}>{c}</option>)}
+                </select>
                 <select aria-label="Status" value={status} onChange={(e) => { setStatus(e.target.value); setLimit(10); }}>
                   <option value="all">All statuses</option>
                   <option value="Success">Success</option>
@@ -710,7 +784,7 @@ export default function Dashboard({ rows, subs }: { rows: DashRow[]; subs: DashS
                   <option value="Failed">Failed</option>
                   <option value="Expired">Expired</option>
                 </select>
-              </div>
+                {tableFiltered && <button className="rs" type="button" onClick={clearTable}>Clear</button>}
             </div>
             <div className="tw">
               <table className="dt">

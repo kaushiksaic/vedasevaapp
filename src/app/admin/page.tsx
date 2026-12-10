@@ -62,7 +62,6 @@ export default async function AdminDashboardPage() {
             razorpay_order_id, razorpay_payment_id, failure_reason, created_at, paid_at,
             recurring_donation_id, razorpay_subscription_id
        FROM donations
-      WHERE created_at >= date_trunc('year', now()) - interval '1 year'
       ORDER BY created_at DESC`,
   );
 
