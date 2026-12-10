@@ -387,3 +387,16 @@
 .seva .closing p{margin-top:10px;line-height:1.7}
 .seva .closing .sign{margin-top:26px;color:var(--ink-2)}
 @media (max-width:900px){.seva .sl-grid{grid-template-columns:1fr}.seva .sloka{padding:26px 22px}}
+
+/* ---------- trust page: founder ---------- */
+.seva .founder-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.seva .portrait{position:relative;aspect-ratio:3/4;border-radius:200px 200px 18px 18px;overflow:hidden;background:var(--leaf-2);border:6px solid var(--leaf);box-shadow:0 24px 40px -24px rgba(15,42,33,.6)}
+.seva .portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.seva .gurus{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.seva .gurus div{border-left:3px solid var(--turmeric);padding:4px 0 4px 14px;font-size:.93rem;color:var(--ink-2)}
+.seva .gurus b{display:block;color:var(--ink);font-family:var(--serif);font-size:1.05rem}
+.seva .awards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.seva .awards .leaf{padding:20px 50px}
+.seva .awards h3{font-size:1.15rem;margin-bottom:4px}
+.seva .awards p{font-size:.9rem;color:var(--ink-2)}
+@media (max-width:900px){.seva .founder-grid,.seva .gurus,.seva .awards{grid-template-columns:1fr}.seva .portrait{max-width:340px;margin-inline:auto}}

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 const NAV = [
   { href: "#about", label: "About" },
-  { href: "#glory", label: "Vedic learning" },
+  { href: "#founder", label: "Founder" },
   { href: "#faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
   { href: "#donate", label: "Donate", className: "btn sun" },
@@ -133,6 +133,7 @@ export default function SevaTrustPage() {
               <dl className="glance">
                 <dt>Name</dt><dd>{SITE.trust}</dd>
                 <dt>Reg. No.</dt><dd>{TRUST_DETAILS.registrationNo}</dd>
+                <dt>Founder</dt><dd>Sri Sriram Sharma Kovvali</dd>
                 <dt>An initiative by</dt><dd>{SITE.org} (est. 2018)</dd>
                 <dt>Registered office</dt><dd>{SITE.address}</dd>
                 {TRUST_DETAILS.pan && (
@@ -148,6 +149,45 @@ export default function SevaTrustPage() {
                 <dt>Phone</dt><dd><a href={`tel:+91${SITE.phone}`}>{SITE.phone}</a></dd>
                 <dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
               </dl>
+            </div>
+          </div>
+        </section>
+
+        <section id="founder" style={{ paddingTop: 20 }}>
+          <div className="wrap founder-grid">
+            <div className="portrait rv">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/founder.jpg" alt="Sri Sriram Sharma Kovvali, founder of Vedamata Seva Trust" width={960} height={1280} loading="lazy" />
+            </div>
+            <div className="rv">
+              <div className="eyebrow">Founder</div>
+              <h2>Sri Kovvali Srirama Chandra Murthy</h2>
+              <p className="lead" style={{ marginTop: 6, fontStyle: "italic", fontFamily: "var(--serif)" }}>
+                Widely known as Sriram Sharma Kovvali
+              </p>
+              <p style={{ marginTop: 16, color: "var(--ink-2)" }}>
+                Holding dual post-graduate degrees (MBA in Marketing and in Operations Management), he has been settled in Delhi for over
+                two decades. His parents are from Tanuku and Iragavaram Agraharam in West Godavari, Andhra Pradesh. He actively spreads
+                awareness of Nityakarmas and Vedic studies and offers Vedam teaching free of cost.
+              </p>
+              <div className="gurus">
+                <div>
+                  <b>Brahmasri Manjunath Sharma</b>Mattur, Karnataka — Krishna Yajurveda; disciple of Brahmasri Mattur Keshava Avadhani
+                </div>
+                <div>
+                  <b>Brahmasri Ramesh Dravid</b>Continuing studies; younger brother of Maha Mahopadhyaya Dr. Mani Dravid
+                </div>
+              </div>
+              <div className="awards">
+                <div className="leaf">
+                  <h3>Sringeri Mutt award</h3>
+                  <p>“Vaidikamaarga Pravardhaka Krishi”, October 2024.</p>
+                </div>
+                <div className="leaf">
+                  <h3>SEWA award · Spiritual</h3>
+                  <p>Samaikya Telugu Employees Welfare Association, New Delhi.</p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
